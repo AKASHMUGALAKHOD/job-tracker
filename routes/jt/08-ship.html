@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Notification Tracker - Ship</title>
+  <link rel="stylesheet" href="../../design-system/kodnest-design-system.css">
+  <style>
+    /* Ship Page Styles */
+    .ship-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    /* Locked State */
+    .ship-locked {
+      background-color: var(--color-neutral-100);
+      border: 1px solid var(--color-border-light);
+      border-radius: 4px;
+      padding: var(--spacing-5);
+      text-align: center;
+    }
+    
+    .ship-locked__icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto var(--spacing-4);
+      color: var(--color-accent);
+    }
+    
+    .ship-locked__title {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-2xl);
+      color: var(--color-accent);
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .ship-locked__message {
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-4);
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .ship-locked__progress {
+      background-color: var(--color-neutral-200);
+      border-radius: 4px;
+      height: 8px;
+      margin-bottom: var(--spacing-2);
+      overflow: hidden;
+    }
+    
+    .ship-locked__progress-bar {
+      background-color: var(--color-accent);
+      height: 100%;
+      transition: width 300ms ease-in-out;
+    }
+    
+    .ship-locked__count {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-4);
+    }
+    
+    /* Unlocked State */
+    .ship-unlocked {
+      background-color: var(--color-neutral-100);
+      border: 1px solid var(--color-border-light);
+      border-radius: 4px;
+      padding: var(--spacing-5);
+      text-align: center;
+    }
+    
+    .ship-unlocked__icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto var(--spacing-4);
+      color: var(--color-success);
+    }
+    
+    .ship-unlocked__title {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-2xl);
+      color: var(--color-success);
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .ship-unlocked__message {
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-4);
+    }
+    
+    .ship-unlocked__checklist {
+      text-align: left;
+      background-color: var(--color-neutral-200);
+      border-radius: 4px;
+      padding: var(--spacing-3);
+      margin-bottom: var(--spacing-4);
+    }
+    
+    .ship-unlocked__checklist-title {
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .ship-unlocked__checklist-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-2);
+      margin-bottom: var(--spacing-1);
+      font-size: var(--font-size-sm);
+    }
+    
+    .ship-unlocked__checklist-item::before {
+      content: "✓";
+      color: var(--color-success);
+      font-weight: bold;
+    }
+    
+    .ship-actions {
+      display: flex;
+      gap: var(--spacing-2);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    /* Deployment Form */
+    .deploy-form {
+      margin-top: var(--spacing-4);
+      text-align: left;
+    }
+    
+    .deploy-form__group {
+      margin-bottom: var(--spacing-3);
+    }
+    
+    .deploy-form__label {
+      display: block;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-1);
+    }
+    
+    .deploy-form__input {
+      width: 100%;
+    }
+    
+    .deploy-form__hint {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      margin-top: var(--spacing-1);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    
+    <!-- TOP BAR WITH NAVIGATION -->
+    <header class="top-bar">
+      <div class="top-bar__project">
+        <svg class="top-bar__project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+        </svg>
+        <span class="top-bar__project-name">Job Notification Tracker</span>
+      </div>
+      
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="main-nav__toggle" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="main-nav__toggle-icon"><span></span></span>
+        </button>
+        <ul class="main-nav__list">
+          <li class="main-nav__item">
+            <a href="../../index.html" class="main-nav__link">Home</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="../dashboard.html" class="main-nav__link">Dashboard</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="../saved.html" class="main-nav__link">Saved</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="../digest.html" class="main-nav__link">Digest</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="../settings.html" class="main-nav__link">Settings</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="07-test.html" class="main-nav__link">Test</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="08-ship.html" class="main-nav__link main-nav__link--active" aria-current="page">Ship</a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="top-bar__status">
+        <span class="status-badge status-badge--in-progress">Shipping</span>
+      </div>
+    </header>
+    
+    <!-- CONTEXT HEADER -->
+    <section class="context-header">
+      <div class="context-header__content">
+        <h1 class="context-header__headline">Ship</h1>
+        <p class="context-header__subtext">Deploy the Job Notification Tracker.</p>
+      </div>
+    </section>
+    
+    <!-- MAIN CONTENT -->
+    <main class="page__main">
+      <div class="page__content">
+        
+        <!-- PRIMARY WORKSPACE -->
+        <section class="workspace">
+          <div class="workspace__content">
+            
+            <div class="ship-container">
+              
+              <!-- Locked State -->
+              <div class="ship-locked" id="ship-locked">
+                <svg class="ship-locked__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <h2 class="ship-locked__title">Shipping Locked</h2>
+                <p class="ship-locked__message">
+                  Complete all test checklist items on the Test page to unlock shipping. This ensures all features are verified before deployment.
+                </p>
+                <div class="ship-locked__progress">
+                  <div class="ship-locked__progress-bar" id="lock-progress-bar" style="width: 0%;"></div>
+                </div>
+                <p class="ship-locked__count" id="lock-progress-text">0 / 10 tests completed</p>
+                <a href="07-test.html" class="btn btn--primary">Go to Test Checklist</a>
+              </div>
+              
+              <!-- Unlocked State -->
+              <div class="ship-unlocked" id="ship-unlocked" style="display: none;">
+                <svg class="ship-unlocked__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <h2 class="ship-unlocked__title">Ready to Ship</h2>
+                <p class="ship-unlocked__message">
+                  All tests passed! The Job Notification Tracker is ready for deployment.
+                </p>
+                
+                <div class="ship-unlocked__checklist">
+                  <div class="ship-unlocked__checklist-title">Verified Features:</div>
+                  <div class="ship-unlocked__checklist-item">Preferences persist after refresh</div>
+                  <div class="ship-unlocked__checklist-item">Match score calculates correctly</div>
+                  <div class="ship-unlocked__checklist-item">"Show only matches" toggle works</div>
+                  <div class="ship-unlocked__checklist-item">Save job persists after refresh</div>
+                  <div class="ship-unlocked__checklist-item">Apply opens in new tab</div>
+                  <div class="ship-unlocked__checklist-item">Status update persists after refresh</div>
+                  <div class="ship-unlocked__checklist-item">Status filter works correctly</div>
+                  <div class="ship-unlocked__checklist-item">Digest generates top 10 by score</div>
+                  <div class="ship-unlocked__checklist-item">Digest persists for the day</div>
+                  <div class="ship-unlocked__checklist-item">No console errors on main pages</div>
+                </div>
+                
+                <div class="deploy-form">
+                  <div class="deploy-form__group">
+                    <label class="deploy-form__label">Deployment Notes (Optional)</label>
+                    <textarea class="input deploy-form__input" rows="3" placeholder="Enter any deployment notes..."></textarea>
+                    <p class="deploy-form__hint">These notes will be saved with the deployment record.</p>
+                  </div>
+                </div>
+                
+                <div class="ship-actions">
+                  <button class="btn btn--primary" onclick="deployApp()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px; vertical-align: middle;">
+                      <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                      <path d="M2 17l10 5 10-5"></path>
+                      <path d="M2 12l10 5 10-5"></path>
+                    </svg>
+                    Deploy Application
+                  </button>
+                  <a href="07-test.html" class="btn btn--secondary">Back to Tests</a>
+                </div>
+              </div>
+              
+            </div>
+            
+          </div>
+        </section>
+        
+        <!-- SECONDARY PANEL -->
+        <aside class="secondary-panel">
+          <div class="secondary-panel__content">
+            <div class="secondary-panel__section">
+              <h3 class="secondary-panel__section-title">Shipping Guide</h3>
+              <p class="text-secondary" style="font-size: var(--font-size-sm);">
+                Complete all tests before shipping. Once unlocked, you can deploy the application.
+              </p>
+            </div>
+            
+            <div class="secondary-panel__section">
+              <h3 class="secondary-panel__section-title">Deployment Checklist</h3>
+              <p class="text-secondary" style="font-size: var(--font-size-sm);">
+                <strong>Pre-deployment:</strong><br>
+                ✓ All tests passed<br>
+                ✓ No console errors<br>
+                ✓ Design verified<br><br>
+                <strong>Post-deployment:</strong><br>
+                ✓ Smoke test live site<br>
+                ✓ Verify all routes work
+              </p>
+            </div>
+          </div>
+        </aside>
+        
+      </div>
+    </main>
+    
+    <!-- PROOF FOOTER -->
+    <footer class="proof-footer">
+      <div class="proof-footer__content">
+        <div class="proof-footer__checklist">
+          <span class="proof-footer__checklist-title">Proof Checklist:</span>
+          <div class="proof-footer__items">
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox" checked>
+              <span class="proof-footer__label">UI Built</span>
+            </label>
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox" checked>
+              <span class="proof-footer__label">Logic Working</span>
+            </label>
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox" checked>
+              <span class="proof-footer__label">Test Passed</span>
+            </label>
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox">
+              <span class="proof-footer__label">Deployed</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="proof-footer__proof">
+          <span class="proof-footer__proof-label">Proof:</span>
+          <div class="proof-footer__proof-input">
+            <input type="text" class="input" placeholder="Enter proof of completion">
+          </div>
+        </div>
+        
+        <div class="proof-footer__progress">
+          <div class="proof-footer__progress-bar">
+            <div class="proof-footer__progress-fill" style="width: 75%;"></div>
+          </div>
+          <span class="proof-footer__progress-text">75%</span>
+        </div>
+      </div>
+    </footer>
+    
+  </div>
+  
+  <script>
+    // Check if shipping is unlocked
+    function checkShipStatus() {
+      const isUnlocked = localStorage.getItem('jobTrackerShipUnlocked') === 'true';
+      const testChecklist = JSON.parse(localStorage.getItem('jobTrackerTestChecklist') || '[]');
+      const completedCount = testChecklist.length;
+      const totalTests = 10;
+      const progressPercent = (completedCount / totalTests) * 100;
+      
+      const shipLocked = document.getElementById('ship-locked');
+      const shipUnlocked = document.getElementById('ship-unlocked');
+      const progressBar = document.getElementById('lock-progress-bar');
+      const progressText = document.getElementById('lock-progress-text');
+      
+      if (isUnlocked && completedCount === totalTests) {
+        // Show unlocked state
+        shipLocked.style.display = 'none';
+        shipUnlocked.style.display = 'block';
+      } else {
+        // Show locked state with progress
+        shipLocked.style.display = 'block';
+        shipUnlocked.style.display = 'none';
+        
+        if (progressBar) {
+          progressBar.style.width = `${progressPercent}%`;
+        }
+        if (progressText) {
+          progressText.textContent = `${completedCount} / ${totalTests} tests completed`;
+        }
+      }
+    }
+    
+    // Deploy application
+    function deployApp() {
+      const isUnlocked = localStorage.getItem('jobTrackerShipUnlocked') === 'true';
+      
+      if (!isUnlocked) {
+        alert('Shipping is locked. Complete all tests first.');
+        return;
+      }
+      
+      if (confirm('Deploy Job Notification Tracker?\n\nThis will mark the application as shipped.')) {
+        // Record deployment
+        const deployment = {
+          date: new Date().toISOString(),
+          version: '1.0.0',
+          testsPassed: 10,
+          notes: document.querySelector('.deploy-form__input')?.value || ''
+        };
+        localStorage.setItem('jobTrackerDeployment', JSON.stringify(deployment));
+        
+        alert('Deployment recorded successfully!\n\nDate: ' + new Date().toLocaleString());
+        
+        // Update proof footer
+        const deployedCheckbox = document.querySelector('.proof-footer__checkbox:last-child');
+        if (deployedCheckbox) {
+          deployedCheckbox.checked = true;
+          deployedCheckbox.dispatchEvent(new Event('change'));
+        }
+      }
+    }
+    
+    // Mobile navigation toggle
+    const navToggle = document.querySelector('.main-nav__toggle');
+    const navList = document.querySelector('.main-nav__list');
+    
+    navToggle.addEventListener('click', () => {
+      const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', !isExpanded);
+      navList.classList.toggle('main-nav__list--open');
+    });
+    
+    document.querySelectorAll('.main-nav__link').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.setAttribute('aria-expanded', 'false');
+        navList.classList.remove('main-nav__list--open');
+      });
+    });
+    
+    // Proof footer checkboxes
+    document.querySelectorAll('.proof-footer__checkbox').forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        const item = this.closest('.proof-footer__item');
+        if (this.checked) {
+          item.classList.add('proof-footer__item--checked');
+        } else {
+          item.classList.remove('proof-footer__item--checked');
+        }
+        
+        const total = document.querySelectorAll('.proof-footer__checkbox').length;
+        const checked = document.querySelectorAll('.proof-footer__checkbox:checked').length;
+        const percentage = Math.round((checked / total) * 100);
+        
+        document.querySelector('.proof-footer__progress-fill').style.width = percentage + '%';
+        document.querySelector('.proof-footer__progress-text').textContent = percentage + '%';
+      });
+    });
+    
+    // Initialize
+    checkShipStatus();
+  </script>
+  
+</body>
+</html>

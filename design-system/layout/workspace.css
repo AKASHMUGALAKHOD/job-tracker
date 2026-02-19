@@ -1,0 +1,128 @@
+/**
+ * KodNest Premium Build System - Primary Workspace
+ * 70% width - Where the main product interaction happens
+ * Clean cards, predictable components, no crowding
+ */
+
+.workspace {
+  flex: 0 0 var(--workspace-width);
+  padding: var(--spacing-4);
+  background-color: var(--color-background);
+  min-height: calc(100vh - 200px);
+}
+
+.workspace__content {
+  max-width: 100%;
+}
+
+.workspace__section {
+  margin-bottom: var(--spacing-4);
+}
+
+.workspace__section:last-child {
+  margin-bottom: 0;
+}
+
+.workspace__section-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--spacing-3) 0;
+  padding-bottom: var(--spacing-2);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.workspace__section-description {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-3);
+  max-width: var(--text-block-max-width);
+}
+
+/* Workspace Cards */
+.workspace__card {
+  background-color: var(--color-neutral-100);
+  border: 1px solid var(--color-border-light);
+  border-radius: 4px;
+  padding: var(--spacing-3);
+  margin-bottom: var(--spacing-3);
+}
+
+.workspace__card:last-child {
+  margin-bottom: 0;
+}
+
+.workspace__card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-2);
+}
+
+.workspace__card-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.workspace__card-body {
+  color: var(--color-text-primary);
+}
+
+.workspace__card-body > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Workspace Grid */
+.workspace__grid {
+  display: grid;
+  gap: var(--spacing-3);
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.workspace__grid--2col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.workspace__grid--3col {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Workspace List */
+.workspace__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.workspace__list-item {
+  background-color: var(--color-neutral-100);
+  border: 1px solid var(--color-border-light);
+  border-radius: 4px;
+  padding: var(--spacing-2) var(--spacing-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color 150ms ease-in-out;
+}
+
+.workspace__list-item:hover {
+  border-color: var(--color-neutral-400);
+}
+
+/* Workspace Actions */
+.workspace__actions {
+  display: flex;
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-4);
+  padding-top: var(--spacing-3);
+  border-top: 1px solid var(--color-border-light);
+}
+
+/* Full Width Workspace */
+.workspace--full {
+  flex: 1;
+}

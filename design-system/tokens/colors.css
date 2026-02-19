@@ -1,0 +1,46 @@
+/**
+ * KodNest Premium Build System - Color Tokens
+ * Maximum 4 colors across entire system
+ */
+
+:root {
+  /* Primary Palette */
+  --color-background: #F7F6F3;
+  --color-text-primary: #111111;
+  --color-accent: #8B0000;
+  
+  /* Semantic Colors (derived from primary palette) */
+  --color-success: #4A7C59;
+  --color-warning: #B8860B;
+  --color-error: #8B0000;
+  
+  /* Neutral Scale */
+  --color-neutral-100: #FFFFFF;
+  --color-neutral-200: #E8E7E4;
+  --color-neutral-300: #D1D0CC;
+  --color-neutral-400: #9A9996;
+  --color-neutral-500: #6B6A67;
+  --color-neutral-600: #4A4947;
+  --color-neutral-700: #2D2D2C;
+  --color-neutral-800: #111111;
+  
+  /* Accent Scale (deep red variations) */
+  --color-accent-light: #A52A2A;
+  --color-accent-dark: #5C0000;
+  --color-accent-muted: rgba(139, 0, 0, 0.1);
+  
+  /* Status Colors */
+  --color-status-not-started: var(--color-neutral-400);
+  --color-status-in-progress: var(--color-warning);
+  --color-status-shipped: var(--color-success);
+  
+  /* Border Colors */
+  --color-border-light: var(--color-neutral-200);
+  --color-border-default: var(--color-neutral-300);
+  --color-border-focus: var(--color-accent);
+  
+  /* Text Colors */
+  --color-text-secondary: var(--color-neutral-500);
+  --color-text-muted: var(--color-neutral-400);
+  --color-text-inverse: var(--color-neutral-100);
+}

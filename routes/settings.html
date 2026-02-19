@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Notification Tracker - Settings</title>
+  <link rel="stylesheet" href="../design-system/kodnest-design-system.css">
+  <style>
+    /* Slider Styles */
+    .slider-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-2);
+    }
+    
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+    
+    .slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--color-neutral-300);
+      outline: none;
+    }
+    
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      cursor: pointer;
+      transition: background 150ms ease-in-out;
+    }
+    
+    .slider::-webkit-slider-thumb:hover {
+      background: var(--color-accent-dark);
+    }
+    
+    .slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      cursor: pointer;
+      border: none;
+    }
+    
+    .slider-value {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-accent);
+    }
+    
+    /* Multi-select styles */
+    .multi-select {
+      min-height: 120px;
+    }
+    
+    .multi-select option {
+      padding: var(--spacing-1) var(--spacing-2);
+    }
+    
+    .multi-select option:checked {
+      background-color: var(--color-accent);
+      color: white;
+    }
+    
+    /* Checkbox group */
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-2);
+    }
+    
+    /* Success message */
+    .success-message {
+      background-color: rgba(74, 124, 89, 0.1);
+      border: 1px solid var(--color-success);
+      border-radius: 4px;
+      padding: var(--spacing-3);
+      margin-bottom: var(--spacing-3);
+      display: none;
+    }
+    
+    .success-message--visible {
+      display: block;
+    }
+    
+    .success-message__text {
+      color: var(--color-success);
+      font-weight: var(--font-weight-medium);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    
+    <!-- TOP BAR WITH NAVIGATION -->
+    <header class="top-bar">
+      <div class="top-bar__project">
+        <svg class="top-bar__project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+        </svg>
+        <span class="top-bar__project-name">Job Notification Tracker</span>
+      </div>
+      
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="main-nav__toggle" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="main-nav__toggle-icon"><span></span></span>
+        </button>
+        <ul class="main-nav__list">
+          <li class="main-nav__item">
+            <a href="../index.html" class="main-nav__link">Home</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="dashboard.html" class="main-nav__link">Dashboard</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="saved.html" class="main-nav__link">Saved</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="digest.html" class="main-nav__link">Digest</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="settings.html" class="main-nav__link main-nav__link--active" aria-current="page">Settings</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="proof.html" class="main-nav__link">Proof</a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="top-bar__status">
+        <span class="status-badge status-badge--not-started">Not Started</span>
+      </div>
+    </header>
+    
+    <!-- CONTEXT HEADER -->
+    <section class="context-header">
+      <div class="context-header__content">
+        <h1 class="context-header__headline">Settings</h1>
+        <p class="context-header__subtext">Configure your job preferences to enable intelligent matching.</p>
+      </div>
+    </section>
+    
+    <!-- MAIN CONTENT -->
+    <main class="page__main">
+      <div class="page__content">
+        
+        <!-- PRIMARY WORKSPACE -->
+        <section class="workspace">
+          <div class="workspace__content">
+            
+            <!-- Success Message -->
+            <div class="success-message" id="success-message">
+              <p class="success-message__text">Preferences saved successfully! Visit the dashboard to see your personalized matches.</p>
+            </div>
+            
+            <!-- Role Keywords -->
+            <div class="workspace__card">
+              <div class="workspace__card-header">
+                <h3 class="workspace__card-title">Role Keywords</h3>
+              </div>
+              <div class="workspace__card-body">
+                <div class="form-group">
+                  <label class="form-group__label">Job Titles (comma-separated)</label>
+                  <input type="text" class="input" id="role-keywords" placeholder="e.g., Software Engineer, Frontend Developer, Data Analyst">
+                  <p class="form-group__hint">Enter keywords that should appear in job titles for better matching.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Preferred Locations -->
+            <div class="workspace__card">
+              <div class="workspace__card-header">
+                <h3 class="workspace__card-title">Preferred Locations</h3>
+              </div>
+              <div class="workspace__card-body">
+                <div class="form-group">
+                  <label class="form-group__label">Select preferred cities (hold Ctrl/Cmd to select multiple)</label>
+                  <select class="input multi-select" id="preferred-locations" multiple>
+                    <option value="Bangalore">Bangalore</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Pune">Pune</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Gurgaon">Gurgaon</option>
+                    <option value="Noida">Noida</option>
+                    <option value="Kolkata">Kolkata</option>
+                    <option value="Remote">Remote</option>
+                  </select>
+                  <p class="form-group__hint">Jobs in these locations will receive higher match scores.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Preferred Mode -->
+            <div class="workspace__card">
+              <div class="workspace__card-header">
+                <h3 class="workspace__card-title">Preferred Work Mode</h3>
+              </div>
+              <div class="workspace__card-body">
+                <div class="checkbox-group">
+                  <label class="checkbox">
+                    <input type="checkbox" class="checkbox__input" id="mode-remote" value="Remote">
+                    <span>Remote</span>
+                  </label>
+                  <label class="checkbox">
+                    <input type="checkbox" class="checkbox__input" id="mode-hybrid" value="Hybrid">
+                    <span>Hybrid</span>
+                  </label>
+                  <label class="checkbox">
+                    <input type="checkbox" class="checkbox__input" id="mode-onsite" value="Onsite">
+                    <span>Onsite</span>
+                  </label>
+                </div>
+                <p class="form-group__hint" style="margin-top: var(--spacing-2);">Jobs matching your preferred mode will score higher.</p>
+              </div>
+            </div>
+            
+            <!-- Experience Level -->
+            <div class="workspace__card">
+              <div class="workspace__card-header">
+                <h3 class="workspace__card-title">Experience Level</h3>
+              </div>
+              <div class="workspace__card-body">
+                <div class="form-group">
+                  <label class="form-group__label">Select your target experience level</label>
+                  <select class="input select" id="experience-level">
+                    <option value="">Select experience level</option>
+                    <option value="Fresher">Fresher</option>
+                    <option value="0-1">0-1 Years</option>
+                    <option value="1-3">1-3 Years</option>
+                    <option value="3-5">3-5 Years</option>
+                    <option value="5+">5+ Years</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Skills -->
+            <div class="workspace__card">
+              <div class="workspace__card-header">
+                <h3 class="workspace__card-title">Your Skills</h3>
+              </div>
+              <div class="workspace__card-body">
+                <div class="form-group">
+                  <label class="form-group__label">Skills (comma-separated)</label>
+                  <input type="text" class="input" id="skills" placeholder="e.g., Java, Python, React, SQL, AWS">
+                  <p class="form-group__hint">Jobs requiring these skills will receive higher match scores.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Minimum Match Score -->
+            <div class="workspace__card">
+              <div class="workspace__card-header">
+                <h3 class="workspace__card-title">Minimum Match Score</h3>
+              </div>
+              <div class="workspace__card-body">
+                <div class="form-group">
+                  <label class="form-group__label">Only show jobs above this threshold</label>
+                  <div class="slider-container">
+                    <div class="slider-labels">
+                      <span>Show all</span>
+                      <span class="slider-value" id="slider-value">40</span>
+                      <span>Perfect match only</span>
+                    </div>
+                    <input type="range" class="slider" id="min-match-score" min="0" max="100" value="40">
+                  </div>
+                  <p class="form-group__hint" style="margin-top: var(--spacing-2);">Jobs below this score will be hidden when "Show only matches" is enabled.</p>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+        
+        <!-- SECONDARY PANEL -->
+        <aside class="secondary-panel">
+          <div class="secondary-panel__content">
+            <div class="secondary-panel__section">
+              <h3 class="secondary-panel__section-title">Preferences Summary</h3>
+              <div id="preferences-summary">
+                <p class="text-secondary">No preferences set yet.</p>
+              </div>
+            </div>
+            
+            <div class="secondary-panel__section">
+              <h3 class="secondary-panel__section-title">Actions</h3>
+              <button class="btn btn--primary btn--block" id="save-preferences">Save Preferences</button>
+              <button class="btn btn--secondary btn--block" id="reset-preferences" style="margin-top: var(--spacing-2);">Reset to Default</button>
+            </div>
+            
+            <div class="secondary-panel__section">
+              <h3 class="secondary-panel__section-title">Match Scoring</h3>
+              <p class="text-secondary" style="font-size: var(--font-size-sm);">
+                <strong>+25</strong> Role keyword in title<br>
+                <strong>+15</strong> Role keyword in description<br>
+                <strong>+15</strong> Location match<br>
+                <strong>+10</strong> Work mode match<br>
+                <strong>+10</strong> Experience match<br>
+                <strong>+15</strong> Skills overlap<br>
+                <strong>+5</strong> Posted recently<br>
+                <strong>+5</strong> LinkedIn source
+              </p>
+            </div>
+          </div>
+        </aside>
+        
+      </div>
+    </main>
+    
+    <!-- PROOF FOOTER -->
+    <footer class="proof-footer">
+      <div class="proof-footer__content">
+        <div class="proof-footer__checklist">
+          <span class="proof-footer__checklist-title">Proof Checklist:</span>
+          <div class="proof-footer__items">
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox">
+              <span class="proof-footer__label">UI Built</span>
+            </label>
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox">
+              <span class="proof-footer__label">Logic Working</span>
+            </label>
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox">
+              <span class="proof-footer__label">Test Passed</span>
+            </label>
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox">
+              <span class="proof-footer__label">Deployed</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="proof-footer__proof">
+          <span class="proof-footer__proof-label">Proof:</span>
+          <div class="proof-footer__proof-input">
+            <input type="text" class="input" placeholder="Enter proof of completion">
+          </div>
+        </div>
+        
+        <div class="proof-footer__progress">
+          <div class="proof-footer__progress-bar">
+            <div class="proof-footer__progress-fill" style="width: 0%;"></div>
+          </div>
+          <span class="proof-footer__progress-text">0%</span>
+        </div>
+      </div>
+    </footer>
+    
+  </div>
+  
+  <script>
+    // DOM Elements
+    const roleKeywordsInput = document.getElementById('role-keywords');
+    const preferredLocationsSelect = document.getElementById('preferred-locations');
+    const modeRemoteCheckbox = document.getElementById('mode-remote');
+    const modeHybridCheckbox = document.getElementById('mode-hybrid');
+    const modeOnsiteCheckbox = document.getElementById('mode-onsite');
+    const experienceLevelSelect = document.getElementById('experience-level');
+    const skillsInput = document.getElementById('skills');
+    const minMatchScoreSlider = document.getElementById('min-match-score');
+    const sliderValue = document.getElementById('slider-value');
+    const saveButton = document.getElementById('save-preferences');
+    const resetButton = document.getElementById('reset-preferences');
+    const successMessage = document.getElementById('success-message');
+    const preferencesSummary = document.getElementById('preferences-summary');
+    
+    // Load preferences on page load
+    function loadPreferences() {
+      const saved = localStorage.getItem('jobTrackerPreferences');
+      if (saved) {
+        const preferences = JSON.parse(saved);
+        
+        // Fill form fields
+        if (preferences.roleKeywords) {
+          roleKeywordsInput.value = preferences.roleKeywords;
+        }
+        
+        if (preferences.preferredLocations && Array.isArray(preferences.preferredLocations)) {
+          Array.from(preferredLocationsSelect.options).forEach(option => {
+            option.selected = preferences.preferredLocations.includes(option.value);
+          });
+        }
+        
+        if (preferences.preferredMode && Array.isArray(preferences.preferredMode)) {
+          modeRemoteCheckbox.checked = preferences.preferredMode.includes('Remote');
+          modeHybridCheckbox.checked = preferences.preferredMode.includes('Hybrid');
+          modeOnsiteCheckbox.checked = preferences.preferredMode.includes('Onsite');
+        }
+        
+        if (preferences.experienceLevel) {
+          experienceLevelSelect.value = preferences.experienceLevel;
+        }
+        
+        if (preferences.skills) {
+          skillsInput.value = preferences.skills;
+        }
+        
+        if (preferences.minMatchScore !== undefined) {
+          minMatchScoreSlider.value = preferences.minMatchScore;
+          sliderValue.textContent = preferences.minMatchScore;
+        }
+        
+        updatePreferencesSummary(preferences);
+      }
+    }
+    
+    // Save preferences
+    function savePreferences() {
+      const selectedLocations = Array.from(preferredLocationsSelect.selectedOptions).map(opt => opt.value);
+      const selectedModes = [];
+      if (modeRemoteCheckbox.checked) selectedModes.push('Remote');
+      if (modeHybridCheckbox.checked) selectedModes.push('Hybrid');
+      if (modeOnsiteCheckbox.checked) selectedModes.push('Onsite');
+      
+      const preferences = {
+        roleKeywords: roleKeywordsInput.value.trim(),
+        preferredLocations: selectedLocations,
+        preferredMode: selectedModes,
+        experienceLevel: experienceLevelSelect.value,
+        skills: skillsInput.value.trim(),
+        minMatchScore: parseInt(minMatchScoreSlider.value)
+      };
+      
+      localStorage.setItem('jobTrackerPreferences', JSON.stringify(preferences));
+      
+      // Show success message
+      successMessage.classList.add('success-message--visible');
+      setTimeout(() => {
+        successMessage.classList.remove('success-message--visible');
+      }, 3000);
+      
+      updatePreferencesSummary(preferences);
+    }
+    
+    // Reset preferences
+    function resetPreferences() {
+      roleKeywordsInput.value = '';
+      Array.from(preferredLocationsSelect.options).forEach(option => {
+        option.selected = false;
+      });
+      modeRemoteCheckbox.checked = false;
+      modeHybridCheckbox.checked = false;
+      modeOnsiteCheckbox.checked = false;
+      experienceLevelSelect.value = '';
+      skillsInput.value = '';
+      minMatchScoreSlider.value = 40;
+      sliderValue.textContent = '40';
+      
+      localStorage.removeItem('jobTrackerPreferences');
+      updatePreferencesSummary(null);
+    }
+    
+    // Update preferences summary
+    function updatePreferencesSummary(preferences) {
+      if (!preferences) {
+        preferencesSummary.innerHTML = '<p class="text-secondary">No preferences set yet.</p>';
+        return;
+      }
+      
+      const keywords = preferences.roleKeywords || 'Not set';
+      const locations = preferences.preferredLocations.length > 0 
+        ? preferences.preferredLocations.join(', ') 
+        : 'Not set';
+      const modes = preferences.preferredMode.length > 0 
+        ? preferences.preferredMode.join(', ') 
+        : 'Not set';
+      const exp = preferences.experienceLevel || 'Not set';
+      const skills = preferences.skills || 'Not set';
+      const threshold = preferences.minMatchScore;
+      
+      preferencesSummary.innerHTML = `
+        <p class="text-secondary" style="font-size: var(--font-size-sm);">
+          <strong>Keywords:</strong> ${keywords}<br>
+          <strong>Locations:</strong> ${locations}<br>
+          <strong>Mode:</strong> ${modes}<br>
+          <strong>Experience:</strong> ${exp}<br>
+          <strong>Skills:</strong> ${skills}<br>
+          <strong>Threshold:</strong> ${threshold}%
+        </p>
+      `;
+    }
+    
+    // Slider value update
+    minMatchScoreSlider.addEventListener('input', () => {
+      sliderValue.textContent = minMatchScoreSlider.value;
+    });
+    
+    // Event listeners
+    saveButton.addEventListener('click', savePreferences);
+    resetButton.addEventListener('click', resetPreferences);
+    
+    // Mobile navigation toggle
+    const navToggle = document.querySelector('.main-nav__toggle');
+    const navList = document.querySelector('.main-nav__list');
+    
+    navToggle.addEventListener('click', () => {
+      const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', !isExpanded);
+      navList.classList.toggle('main-nav__list--open');
+    });
+    
+    document.querySelectorAll('.main-nav__link').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.setAttribute('aria-expanded', 'false');
+        navList.classList.remove('main-nav__list--open');
+      });
+    });
+    
+    // Proof footer checkboxes
+    document.querySelectorAll('.proof-footer__checkbox').forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        const item = this.closest('.proof-footer__item');
+        if (this.checked) {
+          item.classList.add('proof-footer__item--checked');
+        } else {
+          item.classList.remove('proof-footer__item--checked');
+        }
+        
+        const total = document.querySelectorAll('.proof-footer__checkbox').length;
+        const checked = document.querySelectorAll('.proof-footer__checkbox:checked').length;
+        const percentage = Math.round((checked / total) * 100);
+        
+        document.querySelector('.proof-footer__progress-fill').style.width = percentage + '%';
+        document.querySelector('.proof-footer__progress-text').textContent = percentage + '%';
+      });
+    });
+    
+    // Initialize
+    loadPreferences();
+  </script>
+  
+</body>
+</html>

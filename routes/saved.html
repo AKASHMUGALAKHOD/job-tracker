@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Notification Tracker - Saved</title>
+  <link rel="stylesheet" href="../design-system/kodnest-design-system.css">
+  <style>
+    /* Job Cards Grid */
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: var(--spacing-3);
+    }
+    
+    .job-card {
+      background-color: var(--color-neutral-100);
+      border: 1px solid var(--color-border-light);
+      border-left: 3px solid var(--color-accent);
+      border-radius: 4px;
+      padding: var(--spacing-3);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 150ms ease-in-out;
+    }
+    
+    .job-card:hover {
+      border-color: var(--color-neutral-400);
+    }
+    
+    /* Status Badge */
+    .status-badge-job {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--spacing-1) var(--spacing-2);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      border-radius: 3px;
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .status-badge-job--not-applied {
+      background-color: var(--color-neutral-200);
+      color: var(--color-text-secondary);
+    }
+    
+    .status-badge-job--applied {
+      background-color: #3b82f6;
+      color: white;
+    }
+    
+    .status-badge-job--rejected {
+      background-color: var(--color-accent);
+      color: white;
+    }
+    
+    .status-badge-job--selected {
+      background-color: var(--color-success);
+      color: white;
+    }
+    
+    /* Status Selector */
+    .status-selector {
+      display: flex;
+      gap: var(--spacing-1);
+      margin-top: var(--spacing-2);
+      padding-top: var(--spacing-2);
+      border-top: 1px solid var(--color-border-light);
+    }
+    
+    .status-btn {
+      flex: 1;
+      padding: var(--spacing-1) var(--spacing-2);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+      border: 1px solid var(--color-border-light);
+      border-radius: 3px;
+      background-color: var(--color-neutral-100);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      transition: all 150ms ease-in-out;
+    }
+    
+    .status-btn:hover {
+      background-color: var(--color-neutral-200);
+    }
+    
+    .status-btn--active-not-applied {
+      background-color: var(--color-neutral-300);
+      color: var(--color-text-primary);
+      border-color: var(--color-neutral-400);
+    }
+    
+    .status-btn--active-applied {
+      background-color: #3b82f6;
+      color: white;
+      border-color: #2563eb;
+    }
+    
+    .status-btn--active-rejected {
+      background-color: var(--color-accent);
+      color: white;
+      border-color: var(--color-accent);
+    }
+    
+    .status-btn--active-selected {
+      background-color: var(--color-success);
+      color: white;
+      border-color: var(--color-success);
+    }
+    
+    .job-card__header {
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .job-card__title {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-normal);
+      color: var(--color-text-primary);
+      margin: 0 0 var(--spacing-1) 0;
+    }
+    
+    .job-card__company {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-secondary);
+    }
+    
+    .job-card__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-2);
+      margin-bottom: var(--spacing-2);
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+    
+    .job-card__meta-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-1);
+    }
+    
+    .job-card__badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-1);
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .job-card__badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--spacing-1) var(--spacing-2);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+      border-radius: 3px;
+      background-color: var(--color-neutral-200);
+      color: var(--color-text-secondary);
+    }
+    
+    .job-card__badge--source-linkedin {
+      background-color: #0077b5;
+      color: white;
+    }
+    
+    .job-card__badge--source-naukri {
+      background-color: #e74c3c;
+      color: white;
+    }
+    
+    .job-card__badge--source-indeed {
+      background-color: #2164f3;
+      color: white;
+    }
+    
+    .job-card__salary {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-accent);
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .job-card__posted {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .job-card__actions {
+      display: flex;
+      gap: var(--spacing-2);
+      margin-top: auto;
+    }
+    
+    .job-card__actions .btn {
+      flex: 1;
+    }
+    
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 200ms ease-in-out, visibility 200ms ease-in-out;
+    }
+    
+    .modal-overlay--open {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .modal {
+      background-color: var(--color-neutral-100);
+      border-radius: 4px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: scale(0.95);
+      transition: transform 200ms ease-in-out;
+    }
+    
+    .modal-overlay--open .modal {
+      transform: scale(1);
+    }
+    
+    .modal__header {
+      padding: var(--spacing-3);
+      border-bottom: 1px solid var(--color-border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    
+    .modal__title {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-normal);
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+    
+    .modal__company {
+      font-size: var(--font-size-base);
+      color: var(--color-text-secondary);
+      margin-top: var(--spacing-1);
+    }
+    
+    .modal__close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: var(--spacing-1);
+      color: var(--color-text-secondary);
+      transition: color 150ms ease-in-out;
+    }
+    
+    .modal__close:hover {
+      color: var(--color-text-primary);
+    }
+    
+    .modal__body {
+      padding: var(--spacing-3);
+    }
+    
+    .modal__section {
+      margin-bottom: var(--spacing-3);
+    }
+    
+    .modal__section:last-child {
+      margin-bottom: 0;
+    }
+    
+    .modal__section-title {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: var(--letter-spacing-wider);
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .modal__description {
+      font-size: var(--font-size-base);
+      line-height: var(--line-height-normal);
+      color: var(--color-text-primary);
+    }
+    
+    .modal__skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-1);
+    }
+    
+    .modal__skill {
+      padding: var(--spacing-1) var(--spacing-2);
+      background-color: var(--color-neutral-200);
+      border-radius: 3px;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-primary);
+    }
+    
+    .modal__footer {
+      padding: var(--spacing-3);
+      border-top: 1px solid var(--color-border-light);
+      display: flex;
+      gap: var(--spacing-2);
+    }
+    
+    .modal__footer .btn {
+      flex: 1;
+    }
+    
+    /* Results count */
+    .results-count {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-3);
+    }
+    
+    /* Empty state enhancement */
+    .empty-state__action {
+      margin-top: var(--spacing-3);
+    }
+    
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: var(--spacing-4);
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: var(--color-text-primary);
+      color: white;
+      padding: var(--spacing-3) var(--spacing-4);
+      border-radius: 4px;
+      font-size: var(--font-size-sm);
+      opacity: 0;
+      transition: all 300ms ease-in-out;
+      z-index: 1001;
+    }
+    
+    .toast--visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    
+    <!-- TOP BAR WITH NAVIGATION -->
+    <header class="top-bar">
+      <div class="top-bar__project">
+        <svg class="top-bar__project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+        </svg>
+        <span class="top-bar__project-name">Job Notification Tracker</span>
+      </div>
+      
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="main-nav__toggle" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="main-nav__toggle-icon"><span></span></span>
+        </button>
+        <ul class="main-nav__list">
+          <li class="main-nav__item">
+            <a href="../index.html" class="main-nav__link">Home</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="dashboard.html" class="main-nav__link">Dashboard</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="saved.html" class="main-nav__link main-nav__link--active" aria-current="page">Saved</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="digest.html" class="main-nav__link">Digest</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="settings.html" class="main-nav__link">Settings</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="proof.html" class="main-nav__link">Proof</a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="top-bar__status">
+        <span class="status-badge status-badge--not-started">Not Started</span>
+      </div>
+    </header>
+    
+    <!-- CONTEXT HEADER -->
+    <section class="context-header">
+      <div class="context-header__content">
+        <h1 class="context-header__headline">Saved Jobs</h1>
+        <p class="context-header__subtext">Jobs you have bookmarked for later review.</p>
+      </div>
+    </section>
+    
+    <!-- MAIN CONTENT -->
+    <main class="page__main">
+      <div class="page__content">
+        
+        <!-- PRIMARY WORKSPACE -->
+        <section class="workspace">
+          <div class="workspace__content">
+            
+            <!-- Results Count -->
+            <div class="results-count" id="results-count">Loading saved jobs...</div>
+            
+            <!-- Jobs Grid -->
+            <div class="jobs-grid" id="jobs-grid">
+              <!-- Saved jobs will be rendered here -->
+            </div>
+            
+          </div>
+        </section>
+        
+        <!-- SECONDARY PANEL -->
+        <aside class="secondary-panel">
+          <div class="secondary-panel__content">
+            <div class="secondary-panel__section">
+              <h3 class="secondary-panel__section-title">Status Overview</h3>
+              <div id="status-overview">
+                <p class="text-secondary" style="font-size: var(--font-size-sm);">
+                  <span style="color: var(--color-neutral-400); font-weight: 600;" id="status-not-applied">0</span> Not Applied<br>
+                  <span style="color: #3b82f6; font-weight: 600;" id="status-applied">0</span> Applied<br>
+                  <span style="color: var(--color-accent); font-weight: 600;" id="status-rejected">0</span> Rejected<br>
+                  <span style="color: var(--color-success); font-weight: 600;" id="status-selected">0</span> Selected
+                </p>
+              </div>
+            </div>
+            
+            <div class="secondary-panel__section">
+              <h3 class="secondary-panel__section-title">Quick Actions</h3>
+              <a href="dashboard.html" class="btn btn--secondary btn--block" style="margin-bottom: var(--spacing-2);">Browse More Jobs</a>
+              <button class="btn btn--tertiary btn--block" id="clear-all" style="display: none;">Clear All Saved</button>
+            </div>
+          </div>
+        </aside>
+        
+      </div>
+    </main>
+    
+    <!-- PROOF FOOTER -->
+    <footer class="proof-footer">
+      <div class="proof-footer__content">
+        <div class="proof-footer__checklist">
+          <span class="proof-footer__checklist-title">Proof Checklist:</span>
+          <div class="proof-footer__items">
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox">
+              <span class="proof-footer__label">UI Built</span>
+            </label>
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox">
+              <span class="proof-footer__label">Logic Working</span>
+            </label>
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox">
+              <span class="proof-footer__label">Test Passed</span>
+            </label>
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox">
+              <span class="proof-footer__label">Deployed</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="proof-footer__proof">
+          <span class="proof-footer__proof-label">Proof:</span>
+          <div class="proof-footer__proof-input">
+            <input type="text" class="input" placeholder="Enter proof of completion">
+          </div>
+        </div>
+        
+        <div class="proof-footer__progress">
+          <div class="proof-footer__progress-bar">
+            <div class="proof-footer__progress-fill" style="width: 0%;"></div>
+          </div>
+          <span class="proof-footer__progress-text">0%</span>
+        </div>
+      </div>
+    </footer>
+    
+  </div>
+  
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+  
+  <!-- Job Detail Modal -->
+  <div class="modal-overlay" id="job-modal">
+    <div class="modal">
+      <div class="modal__header">
+        <div>
+          <h2 class="modal__title" id="modal-title">Job Title</h2>
+          <p class="modal__company" id="modal-company">Company Name</p>
+        </div>
+        <button class="modal__close" id="modal-close" aria-label="Close modal">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <div class="modal__section">
+          <h3 class="modal__section-title">Description</h3>
+          <p class="modal__description" id="modal-description">Job description goes here...</p>
+        </div>
+        <div class="modal__section">
+          <h3 class="modal__section-title">Required Skills</h3>
+          <div class="modal__skills" id="modal-skills">
+            <!-- Skills will be rendered here -->
+          </div>
+        </div>
+        <div class="modal__section">
+          <h3 class="modal__section-title">Details</h3>
+          <p><strong>Location:</strong> <span id="modal-location"></span></p>
+          <p><strong>Mode:</strong> <span id="modal-mode"></span></p>
+          <p><strong>Experience:</strong> <span id="modal-experience"></span></p>
+          <p><strong>Salary:</strong> <span id="modal-salary"></span></p>
+          <p><strong>Source:</strong> <span id="modal-source"></span></p>
+          <p><strong>Status:</strong> <span id="modal-status"></span></p>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--secondary" id="modal-remove">Remove from Saved</button>
+        <a href="#" class="btn btn--primary" id="modal-apply" target="_blank">Apply</a>
+      </div>
+    </div>
+  </div>
+  
+  <script src="../data/jobs.js"></script>
+  <script>
+    // Initialize
+    let savedJobs = JSON.parse(localStorage.getItem('savedJobs')) || [];
+    let jobStatus = JSON.parse(localStorage.getItem('jobTrackerStatus')) || {};
+    let currentModalJob = null;
+    
+    // DOM Elements
+    const jobsGrid = document.getElementById('jobs-grid');
+    const resultsCount = document.getElementById('results-count');
+    const clearAllBtn = document.getElementById('clear-all');
+    const toast = document.getElementById('toast');
+    
+    // Modal Elements
+    const jobModal = document.getElementById('job-modal');
+    const modalClose = document.getElementById('modal-close');
+    const modalTitle = document.getElementById('modal-title');
+    const modalCompany = document.getElementById('modal-company');
+    const modalDescription = document.getElementById('modal-description');
+    const modalSkills = document.getElementById('modal-skills');
+    const modalLocation = document.getElementById('modal-location');
+    const modalMode = document.getElementById('modal-mode');
+    const modalExperience = document.getElementById('modal-experience');
+    const modalSalary = document.getElementById('modal-salary');
+    const modalSource = document.getElementById('modal-source');
+    const modalStatus = document.getElementById('modal-status');
+    const modalRemove = document.getElementById('modal-remove');
+    const modalApply = document.getElementById('modal-apply');
+    
+    // ============================================
+    // TOAST NOTIFICATION
+    // ============================================
+    
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('toast--visible');
+      setTimeout(() => {
+        toast.classList.remove('toast--visible');
+      }, 3000);
+    }
+    
+    // ============================================
+    // STATUS TRACKING
+    // ============================================
+    
+    function getJobStatus(jobId) {
+      return jobStatus[jobId] || 'Not Applied';
+    }
+    
+    function setJobStatus(jobId, status) {
+      const oldStatus = getJobStatus(jobId);
+      jobStatus[jobId] = status;
+      localStorage.setItem('jobTrackerStatus', JSON.stringify(jobStatus));
+      
+      // Record status change for digest
+      if (oldStatus !== status && status !== 'Not Applied') {
+        recordStatusChange(jobId, status);
+      }
+      
+      showToast(`Status updated: ${status}`);
+      updateStatusOverview();
+      renderSavedJobs();
+    }
+    
+    function recordStatusChange(jobId, status) {
+      const job = jobsData.find(j => j.id === jobId);
+      if (!job) return;
+      
+      const changes = JSON.parse(localStorage.getItem('jobTrackerStatusChanges')) || [];
+      changes.push({
+        jobId: jobId,
+        title: job.title,
+        company: job.company,
+        status: status,
+        date: new Date().toISOString()
+      });
+      
+      // Keep only last 20 changes
+      if (changes.length > 20) {
+        changes.shift();
+      }
+      
+      localStorage.setItem('jobTrackerStatusChanges', JSON.stringify(changes));
+    }
+    
+    function getStatusBadgeClass(status) {
+      const classMap = {
+        'Not Applied': 'status-badge-job--not-applied',
+        'Applied': 'status-badge-job--applied',
+        'Rejected': 'status-badge-job--rejected',
+        'Selected': 'status-badge-job--selected'
+      };
+      return classMap[status] || 'status-badge-job--not-applied';
+    }
+    
+    function getStatusButtonClass(status, buttonStatus) {
+      if (status === buttonStatus) {
+        const classMap = {
+          'Not Applied': 'status-btn--active-not-applied',
+          'Applied': 'status-btn--active-applied',
+          'Rejected': 'status-btn--active-rejected',
+          'Selected': 'status-btn--active-selected'
+        };
+        return classMap[buttonStatus] || '';
+      }
+      return '';
+    }
+    
+    function updateStatusOverview() {
+      const savedJobsData = getSavedJobsData();
+      const counts = {
+        'Not Applied': 0,
+        'Applied': 0,
+        'Rejected': 0,
+        'Selected': 0
+      };
+      
+      savedJobsData.forEach(job => {
+        const status = getJobStatus(job.id);
+        counts[status] = (counts[status] || 0) + 1;
+      });
+      
+      document.getElementById('status-not-applied').textContent = counts['Not Applied'];
+      document.getElementById('status-applied').textContent = counts['Applied'];
+      document.getElementById('status-rejected').textContent = counts['Rejected'];
+      document.getElementById('status-selected').textContent = counts['Selected'];
+    }
+    
+    // Format posted time
+    function formatPostedDays(days) {
+      if (days === 0) return 'Today';
+      if (days === 1) return '1 day ago';
+      return `${days} days ago`;
+    }
+    
+    // Get source badge class
+    function getSourceBadgeClass(source) {
+      const classMap = {
+        'LinkedIn': 'job-card__badge--source-linkedin',
+        'Naukri': 'job-card__badge--source-naukri',
+        'Indeed': 'job-card__badge--source-indeed'
+      };
+      return classMap[source] || '';
+    }
+    
+    // Get saved jobs data
+    function getSavedJobsData() {
+      return jobsData.filter(job => savedJobs.includes(job.id));
+    }
+    
+    // Remove job from saved
+    function removeFromSaved(jobId) {
+      const index = savedJobs.indexOf(jobId);
+      if (index > -1) {
+        savedJobs.splice(index, 1);
+        localStorage.setItem('savedJobs', JSON.stringify(savedJobs));
+        renderSavedJobs();
+      }
+    }
+    
+    // Clear all saved jobs
+    function clearAllSaved() {
+      if (confirm('Are you sure you want to remove all saved jobs?')) {
+        savedJobs = [];
+        localStorage.setItem('savedJobs', JSON.stringify(savedJobs));
+        renderSavedJobs();
+      }
+    }
+    
+    // Render job card
+    function renderJobCard(job) {
+      const status = getJobStatus(job.id);
+      
+      return `
+        <div class="job-card" data-job-id="${job.id}">
+          <div class="job-card__header">
+            <span class="status-badge-job ${getStatusBadgeClass(status)}">${status}</span>
+            <h3 class="job-card__title">${job.title}</h3>
+            <p class="job-card__company">${job.company}</p>
+          </div>
+          <div class="job-card__meta">
+            <span class="job-card__meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              ${job.location}
+            </span>
+            <span class="job-card__meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+              ${job.mode}
+            </span>
+            <span class="job-card__meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              ${job.experience}
+            </span>
+          </div>
+          <div class="job-card__badges">
+            <span class="job-card__badge ${getSourceBadgeClass(job.source)}">${job.source}</span>
+          </div>
+          <p class="job-card__salary">${job.salaryRange}</p>
+          <p class="job-card__posted">${formatPostedDays(job.postedDaysAgo)}</p>
+          <div class="job-card__actions">
+            <button class="btn btn--secondary btn--sm" onclick="openJobModal(${job.id})">View</button>
+            <button class="btn btn--secondary btn--sm" onclick="removeFromSaved(${job.id}); event.stopPropagation();">Remove</button>
+            <a href="${job.applyUrl}" class="btn btn--primary btn--sm" target="_blank">Apply</a>
+          </div>
+          <div class="status-selector">
+            <button class="status-btn ${getStatusButtonClass(status, 'Not Applied')}" onclick="setJobStatus(${job.id}, 'Not Applied')">Not Applied</button>
+            <button class="status-btn ${getStatusButtonClass(status, 'Applied')}" onclick="setJobStatus(${job.id}, 'Applied')">Applied</button>
+            <button class="status-btn ${getStatusButtonClass(status, 'Rejected')}" onclick="setJobStatus(${job.id}, 'Rejected')">Rejected</button>
+            <button class="status-btn ${getStatusButtonClass(status, 'Selected')}" onclick="setJobStatus(${job.id}, 'Selected')">Selected</button>
+          </div>
+        </div>
+      `;
+    }
+    
+    // Render saved jobs
+    function renderSavedJobs() {
+      const savedJobsData = getSavedJobsData();
+      
+      if (savedJobsData.length === 0) {
+        jobsGrid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <svg class="empty-state__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <h2 class="empty-state__title">No saved jobs</h2>
+            <p class="empty-state__message">Jobs you save from the dashboard will appear here for easy access.</p>
+            <div class="empty-state__action">
+              <a href="dashboard.html" class="btn btn--primary">Browse Jobs</a>
+            </div>
+          </div>
+        `;
+        resultsCount.textContent = 'No saved jobs';
+        clearAllBtn.style.display = 'none';
+      } else {
+        jobsGrid.innerHTML = savedJobsData.map(job => renderJobCard(job)).join('');
+        resultsCount.textContent = `${savedJobsData.length} saved job${savedJobsData.length !== 1 ? 's' : ''}`;
+        clearAllBtn.style.display = 'block';
+      }
+      
+      updateStatusOverview();
+    }
+    
+    // Open job modal
+    function openJobModal(jobId) {
+      const job = jobsData.find(j => j.id === jobId);
+      if (!job) return;
+      
+      currentModalJob = job;
+      const status = getJobStatus(job.id);
+      
+      modalTitle.textContent = job.title;
+      modalCompany.textContent = job.company;
+      modalDescription.textContent = job.description;
+      modalSkills.innerHTML = job.skills.map(skill => `<span class="modal__skill">${skill}</span>`).join('');
+      modalLocation.textContent = job.location;
+      modalMode.textContent = job.mode;
+      modalExperience.textContent = job.experience;
+      modalSalary.textContent = job.salaryRange;
+      modalSource.textContent = job.source;
+      modalStatus.textContent = status;
+      modalApply.href = job.applyUrl;
+      
+      jobModal.classList.add('modal-overlay--open');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    // Close job modal
+    function closeJobModal() {
+      jobModal.classList.remove('modal-overlay--open');
+      document.body.style.overflow = '';
+      currentModalJob = null;
+    }
+    
+    // Event Listeners
+    modalClose.addEventListener('click', closeJobModal);
+    jobModal.addEventListener('click', (e) => {
+      if (e.target === jobModal) closeJobModal();
+    });
+    
+    modalRemove.addEventListener('click', () => {
+      if (currentModalJob) {
+        removeFromSaved(currentModalJob.id);
+        closeJobModal();
+      }
+    });
+    
+    clearAllBtn.addEventListener('click', clearAllSaved);
+    
+    // Mobile navigation toggle
+    const navToggle = document.querySelector('.main-nav__toggle');
+    const navList = document.querySelector('.main-nav__list');
+    
+    navToggle.addEventListener('click', () => {
+      const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', !isExpanded);
+      navList.classList.toggle('main-nav__list--open');
+    });
+    
+    document.querySelectorAll('.main-nav__link').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.setAttribute('aria-expanded', 'false');
+        navList.classList.remove('main-nav__list--open');
+      });
+    });
+    
+    // Proof footer checkboxes
+    document.querySelectorAll('.proof-footer__checkbox').forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        const item = this.closest('.proof-footer__item');
+        if (this.checked) {
+          item.classList.add('proof-footer__item--checked');
+        } else {
+          item.classList.remove('proof-footer__item--checked');
+        }
+        
+        const total = document.querySelectorAll('.proof-footer__checkbox').length;
+        const checked = document.querySelectorAll('.proof-footer__checkbox:checked').length;
+        const percentage = Math.round((checked / total) * 100);
+        
+        document.querySelector('.proof-footer__progress-fill').style.width = percentage + '%';
+        document.querySelector('.proof-footer__progress-text').textContent = percentage + '%';
+      });
+    });
+    
+    // Initialize
+    renderSavedJobs();
+  </script>
+  
+</body>
+</html>

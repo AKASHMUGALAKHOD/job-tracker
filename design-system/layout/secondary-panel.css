@@ -1,0 +1,179 @@
+/**
+ * KodNest Premium Build System - Secondary Panel
+ * 30% width
+ * Step explanation (short)
+ * Copyable prompt box
+ * Buttons: Copy, Build in Lovable, It Worked, Error, Add Screenshot
+ * Calm styling
+ */
+
+.secondary-panel {
+  flex: 0 0 var(--secondary-panel-width);
+  padding: var(--spacing-4);
+  background-color: var(--color-neutral-100);
+  border-left: 1px solid var(--color-border-light);
+  min-height: calc(100vh - 200px);
+  overflow-y: auto;
+}
+
+.secondary-panel__content {
+  position: sticky;
+  top: var(--spacing-2);
+}
+
+/* Step Explanation */
+.secondary-panel__explanation {
+  margin-bottom: var(--spacing-4);
+}
+
+.secondary-panel__step-number {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider);
+  color: var(--color-accent);
+  margin-bottom: var(--spacing-1);
+}
+
+.secondary-panel__step-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--spacing-2) 0;
+}
+
+.secondary-panel__step-description {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* Prompt Box */
+.secondary-panel__prompt {
+  margin-bottom: var(--spacing-4);
+}
+
+.secondary-panel__prompt-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-2);
+}
+
+.secondary-panel__prompt-box {
+  background-color: var(--color-neutral-200);
+  border: 1px solid var(--color-border-default);
+  border-radius: 4px;
+  padding: var(--spacing-3);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* Action Buttons */
+.secondary-panel__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.secondary-panel__action-group {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.secondary-panel__action-group .btn {
+  flex: 1;
+}
+
+.secondary-panel__divider {
+  height: 1px;
+  background-color: var(--color-border-light);
+  margin: var(--spacing-2) 0;
+}
+
+/* Feedback Section */
+.secondary-panel__feedback {
+  margin-top: var(--spacing-4);
+  padding-top: var(--spacing-3);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.secondary-panel__feedback-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-2);
+}
+
+.secondary-panel__feedback-buttons {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.secondary-panel__feedback-buttons .btn {
+  flex: 1;
+}
+
+/* Screenshot Upload */
+.secondary-panel__screenshot {
+  margin-top: var(--spacing-3);
+}
+
+.secondary-panel__screenshot-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-2);
+}
+
+.secondary-panel__screenshot-zone {
+  border: 2px dashed var(--color-border-default);
+  border-radius: 4px;
+  padding: var(--spacing-4);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 150ms ease-in-out, background-color 150ms ease-in-out;
+}
+
+.secondary-panel__screenshot-zone:hover {
+  border-color: var(--color-neutral-400);
+  background-color: var(--color-neutral-200);
+}
+
+.secondary-panel__screenshot-icon {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto var(--spacing-2);
+  color: var(--color-neutral-400);
+}
+
+.secondary-panel__screenshot-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Panel Sections */
+.secondary-panel__section {
+  margin-bottom: var(--spacing-4);
+}
+
+.secondary-panel__section:last-child {
+  margin-bottom: 0;
+}
+
+.secondary-panel__section-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-2);
+}

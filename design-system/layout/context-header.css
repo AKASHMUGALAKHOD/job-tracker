@@ -1,0 +1,96 @@
+/**
+ * KodNest Premium Build System - Context Header
+ * Large serif headline, 1-line subtext, clear purpose, no hype language
+ */
+
+.context-header {
+  padding: var(--spacing-5) var(--spacing-4);
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.context-header__content {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+}
+
+.context-header__headline {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--heading-line-height);
+  letter-spacing: var(--heading-letter-spacing);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--spacing-2) 0;
+}
+
+.context-header__subtext {
+  font-family: var(--font-body);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-secondary);
+  margin: 0;
+  max-width: var(--text-block-max-width);
+}
+
+/* Context Header Variants */
+.context-header--centered {
+  text-align: center;
+}
+
+.context-header--centered .context-header__subtext {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.context-header--minimal {
+  padding: var(--spacing-4);
+}
+
+.context-header--minimal .context-header__headline {
+  font-size: var(--font-size-3xl);
+}
+
+/* With Breadcrumb */
+.context-header__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  margin-bottom: var(--spacing-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.context-header__breadcrumb a {
+  color: var(--color-text-secondary);
+  transition: color 150ms ease-in-out;
+}
+
+.context-header__breadcrumb a:hover {
+  color: var(--color-accent);
+}
+
+.context-header__breadcrumb-separator {
+  color: var(--color-text-muted);
+}
+
+.context-header__breadcrumb-current {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* With Meta Info */
+.context-header__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.context-header__meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}

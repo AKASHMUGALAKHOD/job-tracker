@@ -1,0 +1,180 @@
+/**
+ * KodNest Premium Build System - Status Components
+ * Status badges: Not Started / In Progress / Shipped
+ * Error states: Explain what went wrong + how to fix
+ * Empty states: Provide next action
+ */
+
+/* Status Badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: var(--spacing-1) var(--spacing-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider);
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.status-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* Status Variants */
+.status-badge--not-started {
+  background-color: var(--color-neutral-200);
+  color: var(--color-neutral-500);
+}
+
+.status-badge--in-progress {
+  background-color: rgba(184, 134, 11, 0.15);
+  color: var(--color-warning);
+}
+
+.status-badge--shipped {
+  background-color: rgba(74, 124, 89, 0.15);
+  color: var(--color-success);
+}
+
+/* Progress Indicator */
+.progress-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.progress-indicator__text {
+  font-weight: var(--font-weight-medium);
+}
+
+.progress-indicator__bar {
+  width: 120px;
+  height: 4px;
+  background-color: var(--color-neutral-200);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-indicator__fill {
+  height: 100%;
+  background-color: var(--color-accent);
+  transition: width 200ms ease-in-out;
+}
+
+/* Error State */
+.error-state {
+  background-color: rgba(139, 0, 0, 0.05);
+  border: 1px solid rgba(139, 0, 0, 0.2);
+  border-radius: 4px;
+  padding: var(--spacing-3);
+}
+
+.error-state__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  color: var(--color-accent);
+  margin-bottom: var(--spacing-2);
+}
+
+.error-state__message {
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-2);
+}
+
+.error-state__action {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.error-state__action a {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-5);
+}
+
+.empty-state__icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto var(--spacing-3);
+  color: var(--color-neutral-400);
+}
+
+.empty-state__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-2);
+}
+
+.empty-state__message {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-3);
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.empty-state__action {
+  margin-top: var(--spacing-3);
+}
+
+/* Loading State */
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-4);
+  color: var(--color-text-secondary);
+}
+
+.loading-state__spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-neutral-300);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Skeleton Loading */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-neutral-200) 25%,
+    var(--color-neutral-300) 50%,
+    var(--color-neutral-200) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 3px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

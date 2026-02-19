@@ -1,0 +1,103 @@
+/**
+ * KodNest Premium Build System - Top Bar
+ * Left: Project name
+ * Center: Progress indicator (Step X / Y)
+ * Right: Status badge (Not Started / In Progress / Shipped)
+ */
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-2) var(--spacing-4);
+  background-color: var(--color-neutral-100);
+  border-bottom: 1px solid var(--color-border-light);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Project Name */
+.top-bar__project {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  flex: 1;
+}
+
+.top-bar__project-name {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.top-bar__project-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--color-accent);
+}
+
+/* Progress Indicator */
+.top-bar__progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.top-bar__progress-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.top-bar__progress-steps {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  margin-left: var(--spacing-2);
+}
+
+.top-bar__step {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-neutral-300);
+  transition: background-color 150ms ease-in-out;
+}
+
+.top-bar__step--completed {
+  background-color: var(--color-success);
+}
+
+.top-bar__step--current {
+  background-color: var(--color-accent);
+}
+
+/* Status Badge Container */
+.top-bar__status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+/* Compact Top Bar Variant */
+.top-bar--compact {
+  padding: var(--spacing-1) var(--spacing-3);
+}
+
+.top-bar--compact .top-bar__project-name {
+  font-size: var(--font-size-base);
+}
+
+/* Minimal Top Bar (Project name only) */
+.top-bar--minimal {
+  justify-content: flex-start;
+}
+
+.top-bar--minimal .top-bar__progress,
+.top-bar--minimal .top-bar__status {
+  display: none;
+}

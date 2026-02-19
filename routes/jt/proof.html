@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Notification Tracker — Proof & Submission</title>
+  <link rel="stylesheet" href="../../design-system/kodnest-design-system.css">
+  <style>
+    /* Proof Page Styles */
+    .proof-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    /* Project Header */
+    .project-header {
+      background-color: var(--color-neutral-100);
+      border: 1px solid var(--color-border-light);
+      border-radius: 4px;
+      padding: var(--spacing-4);
+      margin-bottom: var(--spacing-4);
+      text-align: center;
+    }
+    
+    .project-header__title {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-2xl);
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .project-header__subtitle {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-base);
+    }
+    
+    .project-header__status {
+      margin-top: var(--spacing-3);
+    }
+    
+    /* Status Badge Variants */
+    .status-badge--not-started {
+      background-color: var(--color-neutral-300);
+      color: var(--color-text-secondary);
+    }
+    
+    .status-badge--in-progress {
+      background-color: var(--color-warning);
+      color: white;
+    }
+    
+    .status-badge--shipped {
+      background-color: var(--color-success);
+      color: white;
+    }
+    
+    /* Section Cards */
+    .proof-section {
+      background-color: var(--color-neutral-100);
+      border: 1px solid var(--color-border-light);
+      border-radius: 4px;
+      margin-bottom: var(--spacing-4);
+      overflow: hidden;
+    }
+    
+    .proof-section__header {
+      background-color: var(--color-neutral-200);
+      padding: var(--spacing-3) var(--spacing-4);
+      border-bottom: 1px solid var(--color-border-light);
+    }
+    
+    .proof-section__title {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-lg);
+      margin: 0;
+    }
+    
+    .proof-section__body {
+      padding: var(--spacing-4);
+    }
+    
+    /* Step Summary */
+    .step-list {
+      display: grid;
+      gap: var(--spacing-2);
+    }
+    
+    .step-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-2) var(--spacing-3);
+      background-color: var(--color-neutral-200);
+      border-radius: 4px;
+      transition: background-color 150ms ease-in-out;
+    }
+    
+    .step-item:hover {
+      background-color: var(--color-neutral-300);
+    }
+    
+    .step-item__name {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-primary);
+    }
+    
+    .step-item__status {
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      padding: var(--spacing-1) var(--spacing-2);
+      border-radius: 3px;
+    }
+    
+    .step-item__status--completed {
+      background-color: var(--color-success);
+      color: white;
+    }
+    
+    .step-item__status--pending {
+      background-color: var(--color-neutral-300);
+      color: var(--color-text-secondary);
+    }
+    
+    /* Artifact Inputs */
+    .artifact-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-3);
+    }
+    
+    .artifact-form__group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-1);
+    }
+    
+    .artifact-form__label {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-secondary);
+    }
+    
+    .artifact-form__input {
+      width: 100%;
+    }
+    
+    .artifact-form__input--error {
+      border-color: var(--color-accent);
+    }
+    
+    .artifact-form__error {
+      font-size: var(--font-size-xs);
+      color: var(--color-accent);
+      display: none;
+    }
+    
+    .artifact-form__error--visible {
+      display: block;
+    }
+    
+    .artifact-form__hint {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+    }
+    
+    /* Validation Summary */
+    .validation-summary {
+      background-color: var(--color-neutral-200);
+      border-radius: 4px;
+      padding: var(--spacing-3);
+      margin-top: var(--spacing-3);
+    }
+    
+    .validation-summary__title {
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--spacing-2);
+      font-size: var(--font-size-sm);
+    }
+    
+    .validation-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-2);
+      font-size: var(--font-size-sm);
+      margin-bottom: var(--spacing-1);
+    }
+    
+    .validation-item__icon {
+      width: 16px;
+      height: 16px;
+    }
+    
+    .validation-item__icon--pass {
+      color: var(--color-success);
+    }
+    
+    .validation-item__icon--fail {
+      color: var(--color-accent);
+    }
+    
+    /* Submission Export */
+    .submission-export {
+      background-color: var(--color-neutral-200);
+      border-radius: 4px;
+      padding: var(--spacing-4);
+      margin-top: var(--spacing-4);
+      text-align: center;
+    }
+    
+    .submission-export__title {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-lg);
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .submission-export__preview {
+      background-color: var(--color-neutral-100);
+      border: 1px solid var(--color-border-light);
+      border-radius: 4px;
+      padding: var(--spacing-3);
+      margin: var(--spacing-3) 0;
+      text-align: left;
+      font-family: monospace;
+      font-size: var(--font-size-sm);
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    
+    .submission-export__btn {
+      min-width: 200px;
+    }
+    
+    .submission-export__btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    /* Ship Action */
+    .ship-action {
+      background-color: var(--color-neutral-100);
+      border: 1px solid var(--color-border-light);
+      border-radius: 4px;
+      padding: var(--spacing-4);
+      margin-top: var(--spacing-4);
+      text-align: center;
+    }
+    
+    .ship-action__title {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-xl);
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .ship-action__message {
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-3);
+      font-size: var(--font-size-sm);
+    }
+    
+    .ship-action__btn {
+      min-width: 200px;
+    }
+    
+    .ship-action__btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    /* Completion Message */
+    .completion-message {
+      background-color: rgba(74, 124, 89, 0.05);
+      border: 1px solid var(--color-success);
+      border-radius: 4px;
+      padding: var(--spacing-4);
+      margin-top: var(--spacing-4);
+      text-align: center;
+    }
+    
+    .completion-message__text {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-lg);
+      color: var(--color-success);
+      margin: 0;
+    }
+    
+    .completion-message__subtext {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin-top: var(--spacing-2);
+    }
+    
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: var(--spacing-4);
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: var(--color-text-primary);
+      color: white;
+      padding: var(--spacing-3) var(--spacing-4);
+      border-radius: 4px;
+      font-size: var(--font-size-sm);
+      opacity: 0;
+      transition: all 300ms ease-in-out;
+      z-index: 1001;
+    }
+    
+    .toast--visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    
+    <!-- TOP BAR WITH NAVIGATION -->
+    <header class="top-bar">
+      <div class="top-bar__project">
+        <svg class="top-bar__project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+        </svg>
+        <span class="top-bar__project-name">Job Notification Tracker</span>
+      </div>
+      
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="main-nav__toggle" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="main-nav__toggle-icon"><span></span></span>
+        </button>
+        <ul class="main-nav__list">
+          <li class="main-nav__item">
+            <a href="../../index.html" class="main-nav__link">Home</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="../dashboard.html" class="main-nav__link">Dashboard</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="../saved.html" class="main-nav__link">Saved</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="../digest.html" class="main-nav__link">Digest</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="../settings.html" class="main-nav__link">Settings</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="07-test.html" class="main-nav__link">Test</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="08-ship.html" class="main-nav__link">Ship</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="proof.html" class="main-nav__link main-nav__link--active" aria-current="page">Proof</a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="top-bar__status">
+        <span class="status-badge" id="project-status-badge">Not Started</span>
+      </div>
+    </header>
+    
+    <!-- CONTEXT HEADER -->
+    <section class="context-header">
+      <div class="context-header__content">
+        <h1 class="context-header__headline">Proof & Submission</h1>
+        <p class="context-header__subtext">Project 1 — Final artifacts and submission.</p>
+      </div>
+    </section>
+    
+    <!-- MAIN CONTENT -->
+    <main class="page__main">
+      <div class="page__content">
+        
+        <!-- PRIMARY WORKSPACE -->
+        <section class="workspace">
+          <div class="workspace__content">
+            
+            <div class="proof-container">
+              
+              <!-- Project Header -->
+              <div class="project-header">
+                <h2 class="project-header__title">Project 1 — Job Notification Tracker</h2>
+                <p class="project-header__subtitle">Intelligent job matching with daily digest and status tracking</p>
+                <div class="project-header__status">
+                  <span class="status-badge status-badge--not-started" id="header-status">Not Started</span>
+                </div>
+              </div>
+              
+              <!-- Step Completion Summary -->
+              <div class="proof-section">
+                <div class="proof-section__header">
+                  <h3 class="proof-section__title">Step Completion Summary</h3>
+                </div>
+                <div class="proof-section__body">
+                  <div class="step-list">
+                    <div class="step-item">
+                      <span class="step-item__name">1. Design System Setup</span>
+                      <span class="step-item__status step-item__status--completed">Completed</span>
+                    </div>
+                    <div class="step-item">
+                      <span class="step-item__name">2. Route Skeleton</span>
+                      <span class="step-item__status step-item__status--completed">Completed</span>
+                    </div>
+                    <div class="step-item">
+                      <span class="step-item__name">3. Job Dataset (60 jobs)</span>
+                      <span class="step-item__status step-item__status--completed">Completed</span>
+                    </div>
+                    <div class="step-item">
+                      <span class="step-item__name">4. Dashboard Rendering</span>
+                      <span class="step-item__status step-item__status--completed">Completed</span>
+                    </div>
+                    <div class="step-item">
+                      <span class="step-item__name">5. Preference Logic</span>
+                      <span class="step-item__status step-item__status--completed">Completed</span>
+                    </div>
+                    <div class="step-item">
+                      <span class="step-item__name">6. Match Scoring</span>
+                      <span class="step-item__status step-item__status--completed">Completed</span>
+                    </div>
+                    <div class="step-item">
+                      <span class="step-item__name">7. Daily Digest</span>
+                      <span class="step-item__status step-item__status--completed">Completed</span>
+                    </div>
+                    <div class="step-item">
+                      <span class="step-item__name">8. Status Tracking</span>
+                      <span class="step-item__status step-item__status--completed">Completed</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Artifact Collection -->
+              <div class="proof-section">
+                <div class="proof-section__header">
+                  <h3 class="proof-section__title">Artifact Collection</h3>
+                </div>
+                <div class="proof-section__body">
+                  <form class="artifact-form" id="artifact-form">
+                    <div class="artifact-form__group">
+                      <label class="artifact-form__label">Lovable Project Link *</label>
+                      <input type="url" class="input artifact-form__input" id="lovable-link" placeholder="https://lovable.dev/projects/...">
+                      <span class="artifact-form__error" id="lovable-error">Please enter a valid URL</span>
+                      <span class="artifact-form__hint">Your Lovable project URL</span>
+                    </div>
+                    <div class="artifact-form__group">
+                      <label class="artifact-form__label">GitHub Repository Link *</label>
+                      <input type="url" class="input artifact-form__input" id="github-link" placeholder="https://github.com/username/repo">
+                      <span class="artifact-form__error" id="github-error">Please enter a valid URL</span>
+                      <span class="artifact-form__hint">Your GitHub repository URL</span>
+                    </div>
+                    <div class="artifact-form__group">
+                      <label class="artifact-form__label">Deployed URL (Vercel or equivalent) *</label>
+                      <input type="url" class="input artifact-form__input" id="deploy-link" placeholder="https://your-app.vercel.app">
+                      <span class="artifact-form__error" id="deploy-error">Please enter a valid URL</span>
+                      <span class="artifact-form__hint">Your live deployed application URL</span>
+                    </div>
+                  </form>
+                  
+                  <!-- Validation Summary -->
+                  <div class="validation-summary">
+                    <div class="validation-summary__title">Ship Requirements</div>
+                    <div class="validation-item" id="req-links">
+                      <svg class="validation-item__icon validation-item__icon--fail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                      </svg>
+                      <span>All 3 artifact links provided</span>
+                    </div>
+                    <div class="validation-item" id="req-tests">
+                      <svg class="validation-item__icon validation-item__icon--fail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                      </svg>
+                      <span>All 10 test checklist items passed</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Submission Export -->
+              <div class="submission-export">
+                <h3 class="submission-export__title">Final Submission</h3>
+                <p class="text-secondary" style="font-size: var(--font-size-sm);">Preview and copy your submission</p>
+                <div class="submission-export__preview" id="submission-preview">
+Job Notification Tracker — Final Submission
+
+Lovable Project:
+[Not provided]
+
+GitHub Repository:
+[Not provided]
+
+Live Deployment:
+[Not provided]
+
+Core Features:
+- Intelligent match scoring
+- Daily digest simulation
+- Status tracking
+- Test checklist enforced
+                </div>
+                <button class="btn btn--secondary submission-export__btn" id="copy-btn" onclick="copySubmission()" disabled>
+                  Copy Final Submission
+                </button>
+              </div>
+              
+              <!-- Ship Action -->
+              <div class="ship-action" id="ship-action">
+                <h3 class="ship-action__title">Ship Project 1</h3>
+                <p class="ship-action__message" id="ship-message">
+                  Provide all artifact links and pass all tests to unlock shipping.
+                </p>
+                <button class="btn btn--primary ship-action__btn" id="ship-btn" onclick="shipProject()" disabled>
+                  Mark as Shipped
+                </button>
+              </div>
+              
+              <!-- Completion Message (hidden by default) -->
+              <div class="completion-message" id="completion-message" style="display: none;">
+                <p class="completion-message__text">Project 1 Shipped Successfully.</p>
+                <p class="completion-message__subtext">All artifacts collected and validated.</p>
+              </div>
+              
+            </div>
+            
+          </div>
+        </section>
+        
+        <!-- SECONDARY PANEL -->
+        <aside class="secondary-panel">
+          <div class="secondary-panel__content">
+            <div class="secondary-panel__section">
+              <h3 class="secondary-panel__section-title">Submission Guide</h3>
+              <p class="text-secondary" style="font-size: var(--font-size-sm);">
+                <strong>Required:</strong><br>
+                • Lovable project link<br>
+                • GitHub repository<br>
+                • Live deployment URL<br><br>
+                <strong>Validation:</strong><br>
+                • All 10 tests passed<br>
+                • URL format verified
+              </p>
+            </div>
+            
+            <div class="secondary-panel__section">
+              <h3 class="secondary-panel__section-title">Quick Links</h3>
+              <a href="07-test.html" class="btn btn--secondary btn--block" style="margin-bottom: var(--spacing-2);">Test Checklist</a>
+              <a href="08-ship.html" class="btn btn--secondary btn--block">Ship Page</a>
+            </div>
+          </div>
+        </aside>
+        
+      </div>
+    </main>
+    
+    <!-- PROOF FOOTER -->
+    <footer class="proof-footer">
+      <div class="proof-footer__content">
+        <div class="proof-footer__checklist">
+          <span class="proof-footer__checklist-title">Proof Checklist:</span>
+          <div class="proof-footer__items">
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox" checked>
+              <span class="proof-footer__label">UI Built</span>
+            </label>
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox" checked>
+              <span class="proof-footer__label">Logic Working</span>
+            </label>
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox" checked>
+              <span class="proof-footer__label">Test Passed</span>
+            </label>
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox" id="footer-shipped">
+              <span class="proof-footer__label">Shipped</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="proof-footer__proof">
+          <span class="proof-footer__proof-label">Proof:</span>
+          <div class="proof-footer__proof-input">
+            <input type="text" class="input" placeholder="Enter proof of completion">
+          </div>
+        </div>
+        
+        <div class="proof-footer__progress">
+          <div class="proof-footer__progress-bar">
+            <div class="proof-footer__progress-fill" style="width: 75%;"></div>
+          </div>
+          <span class="proof-footer__progress-text">75%</span>
+        </div>
+      </div>
+    </footer>
+    
+  </div>
+  
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+  
+  <script>
+    // State
+    const ARTIFACTS_KEY = 'jobTrackerArtifacts';
+    const SHIPPED_KEY = 'jobTrackerProject1Shipped';
+    const TEST_CHECKLIST_KEY = 'jobTrackerTestChecklist';
+    const SHIP_UNLOCKED_KEY = 'jobTrackerShipUnlocked';
+    
+    let artifacts = {
+      lovable: '',
+      github: '',
+      deploy: ''
+    };
+    
+    // DOM Elements
+    const lovableInput = document.getElementById('lovable-link');
+    const githubInput = document.getElementById('github-link');
+    const deployInput = document.getElementById('deploy-link');
+    const submissionPreview = document.getElementById('submission-preview');
+    const copyBtn = document.getElementById('copy-btn');
+    const shipBtn = document.getElementById('ship-btn');
+    const shipMessage = document.getElementById('ship-message');
+    const shipAction = document.getElementById('ship-action');
+    const completionMessage = document.getElementById('completion-message');
+    const toast = document.getElementById('toast');
+    
+    // Validation
+    function isValidUrl(string) {
+      try {
+        const url = new URL(string);
+        return url.protocol === 'http:' || url.protocol === 'https:';
+      } catch (_) {
+        return false;
+      }
+    }
+    
+    function validateInput(input, errorId) {
+      const value = input.value.trim();
+      const errorEl = document.getElementById(errorId);
+      
+      if (value && !isValidUrl(value)) {
+        input.classList.add('artifact-form__input--error');
+        errorEl.classList.add('artifact-form__error--visible');
+        return false;
+      } else {
+        input.classList.remove('artifact-form__input--error');
+        errorEl.classList.remove('artifact-form__error--visible');
+        return true;
+      }
+    }
+    
+    // Load artifacts from localStorage
+    function loadArtifacts() {
+      const saved = localStorage.getItem(ARTIFACTS_KEY);
+      if (saved) {
+        artifacts = JSON.parse(saved);
+        lovableInput.value = artifacts.lovable || '';
+        githubInput.value = artifacts.github || '';
+        deployInput.value = artifacts.deploy || '';
+      }
+      updateValidation();
+    }
+    
+    // Save artifacts to localStorage
+    function saveArtifacts() {
+      artifacts.lovable = lovableInput.value.trim();
+      artifacts.github = githubInput.value.trim();
+      artifacts.deploy = deployInput.value.trim();
+      localStorage.setItem(ARTIFACTS_KEY, JSON.stringify(artifacts));
+      updateValidation();
+    }
+    
+    // Check if all links provided
+    function allLinksProvided() {
+      return artifacts.lovable && artifacts.github && artifacts.deploy &&
+             isValidUrl(artifacts.lovable) && isValidUrl(artifacts.github) && isValidUrl(artifacts.deploy);
+    }
+    
+    // Check if all tests passed
+    function allTestsPassed() {
+      const testChecklist = JSON.parse(localStorage.getItem(TEST_CHECKLIST_KEY) || '[]');
+      const shipUnlocked = localStorage.getItem(SHIP_UNLOCKED_KEY) === 'true';
+      return testChecklist.length === 10 && shipUnlocked;
+    }
+    
+    // Update validation display
+    function updateValidation() {
+      const linksValid = allLinksProvided();
+      const testsValid = allTestsPassed();
+      
+      // Update requirement icons
+      const reqLinks = document.getElementById('req-links');
+      const reqTests = document.getElementById('req-tests');
+      
+      updateReqIcon(reqLinks, linksValid);
+      updateReqIcon(reqTests, testsValid);
+      
+      // Update submission preview
+      updateSubmissionPreview();
+      
+      // Enable/disable buttons
+      const canShip = linksValid && testsValid;
+      copyBtn.disabled = !linksValid;
+      shipBtn.disabled = !canShip;
+      
+      // Update ship message
+      if (!linksValid && !testsValid) {
+        shipMessage.textContent = 'Provide all artifact links and pass all tests to unlock shipping.';
+      } else if (!linksValid) {
+        shipMessage.textContent = 'Provide all 3 artifact links to unlock shipping.';
+      } else if (!testsValid) {
+        shipMessage.textContent = 'Complete all 10 test checklist items to unlock shipping.';
+      } else {
+        shipMessage.textContent = 'All requirements met. Ready to ship.';
+      }
+      
+      // Update status badges
+      updateStatusBadge(linksValid && testsValid);
+    }
+    
+    function updateReqIcon(element, isValid) {
+      const icon = element.querySelector('.validation-item__icon');
+      if (isValid) {
+        icon.classList.remove('validation-item__icon--fail');
+        icon.classList.add('validation-item__icon--pass');
+        icon.innerHTML = '<polyline points="20 6 9 17 4 12"></polyline>';
+      } else {
+        icon.classList.remove('validation-item__icon--pass');
+        icon.classList.add('validation-item__icon--fail');
+        icon.innerHTML = '<circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line>';
+      }
+    }
+    
+    // Update submission preview
+    function updateSubmissionPreview() {
+      const lovable = artifacts.lovable || '[Not provided]';
+      const github = artifacts.github || '[Not provided]';
+      const deploy = artifacts.deploy || '[Not provided]';
+      
+      submissionPreview.textContent = `Job Notification Tracker — Final Submission
+
+Lovable Project:
+${lovable}
+
+GitHub Repository:
+${github}
+
+Live Deployment:
+${deploy}
+
+Core Features:
+- Intelligent match scoring
+- Daily digest simulation
+- Status tracking
+- Test checklist enforced`;
+    }
+    
+    // Update status badge
+    function updateStatusBadge(isShipped) {
+      const badges = document.querySelectorAll('.status-badge');
+      const headerStatus = document.getElementById('header-status');
+      
+      if (isShipped) {
+        badges.forEach(badge => {
+          badge.className = 'status-badge status-badge--shipped';
+          badge.textContent = 'Shipped';
+        });
+        headerStatus.textContent = 'Shipped';
+      } else {
+        const hasProgress = allLinksProvided() || allTestsPassed();
+        const statusClass = hasProgress ? 'status-badge--in-progress' : 'status-badge--not-started';
+        const statusText = hasProgress ? 'In Progress' : 'Not Started';
+        
+        badges.forEach(badge => {
+          badge.className = `status-badge ${statusClass}`;
+          badge.textContent = statusText;
+        });
+        headerStatus.textContent = statusText;
+      }
+    }
+    
+    // Copy submission to clipboard
+    function copySubmission() {
+      const text = submissionPreview.textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Submission copied to clipboard');
+      }).catch(() => {
+        showToast('Failed to copy. Please try again.');
+      });
+    }
+    
+    // Ship project
+    function shipProject() {
+      if (!allLinksProvided() || !allTestsPassed()) {
+        showToast('Cannot ship: Requirements not met');
+        return;
+      }
+      
+      if (confirm('Mark Project 1 as shipped?\n\nThis action will finalize your submission.')) {
+        // Save shipped status
+        localStorage.setItem(SHIPPED_KEY, 'true');
+        localStorage.setItem('jobTrackerProject1ShippedDate', new Date().toISOString());
+        
+        // Update UI
+        shipAction.style.display = 'none';
+        completionMessage.style.display = 'block';
+        
+        // Update footer
+        const footerShipped = document.getElementById('footer-shipped');
+        if (footerShipped) {
+          footerShipped.checked = true;
+          footerShipped.dispatchEvent(new Event('change'));
+        }
+        
+        // Update status
+        updateStatusBadge(true);
+        
+        showToast('Project 1 shipped successfully');
+      }
+    }
+    
+    // Show toast notification
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('toast--visible');
+      setTimeout(() => {
+        toast.classList.remove('toast--visible');
+      }, 3000);
+    }
+    
+    // Check if already shipped
+    function checkShippedStatus() {
+      const isShipped = localStorage.getItem(SHIPPED_KEY) === 'true';
+      if (isShipped) {
+        shipAction.style.display = 'none';
+        completionMessage.style.display = 'block';
+        updateStatusBadge(true);
+        
+        const footerShipped = document.getElementById('footer-shipped');
+        if (footerShipped) {
+          footerShipped.checked = true;
+        }
+      }
+    }
+    
+    // Event listeners
+    lovableInput.addEventListener('input', () => {
+      validateInput(lovableInput, 'lovable-error');
+      saveArtifacts();
+    });
+    
+    githubInput.addEventListener('input', () => {
+      validateInput(githubInput, 'github-error');
+      saveArtifacts();
+    });
+    
+    deployInput.addEventListener('input', () => {
+      validateInput(deployInput, 'deploy-error');
+      saveArtifacts();
+    });
+    
+    // Mobile navigation toggle
+    const navToggle = document.querySelector('.main-nav__toggle');
+    const navList = document.querySelector('.main-nav__list');
+    
+    navToggle.addEventListener('click', () => {
+      const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', !isExpanded);
+      navList.classList.toggle('main-nav__list--open');
+    });
+    
+    document.querySelectorAll('.main-nav__link').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.setAttribute('aria-expanded', 'false');
+        navList.classList.remove('main-nav__list--open');
+      });
+    });
+    
+    // Proof footer checkboxes
+    document.querySelectorAll('.proof-footer__checkbox').forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        const item = this.closest('.proof-footer__item');
+        if (this.checked) {
+          item.classList.add('proof-footer__item--checked');
+        } else {
+          item.classList.remove('proof-footer__item--checked');
+        }
+        
+        const total = document.querySelectorAll('.proof-footer__checkbox').length;
+        const checked = document.querySelectorAll('.proof-footer__checkbox:checked').length;
+        const percentage = Math.round((checked / total) * 100);
+        
+        document.querySelector('.proof-footer__progress-fill').style.width = percentage + '%';
+        document.querySelector('.proof-footer__progress-text').textContent = percentage + '%';
+      });
+    });
+    
+    // Initialize
+    loadArtifacts();
+    checkShippedStatus();
+  </script>
+  
+</body>
+</html>

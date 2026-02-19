@@ -1,0 +1,183 @@
+/**
+ * KodNest Premium Build System - Proof Footer
+ * Persistent bottom section
+ * Checklist style: UI Built / Logic Working / Test Passed / Deployed
+ * Each checkbox requires user proof input
+ */
+
+.proof-footer {
+  position: sticky;
+  bottom: 0;
+  background-color: var(--color-neutral-100);
+  border-top: 1px solid var(--color-border-light);
+  padding: var(--spacing-3) var(--spacing-4);
+  z-index: 50;
+}
+
+.proof-footer__content {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+}
+
+/* Checklist */
+.proof-footer__checklist {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  flex: 1;
+}
+
+.proof-footer__checklist-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.proof-footer__items {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.proof-footer__item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.proof-footer__checkbox {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-border-default);
+  border-radius: 3px;
+  background-color: var(--color-neutral-100);
+  cursor: pointer;
+  position: relative;
+  transition: border-color 150ms ease-in-out, background-color 150ms ease-in-out;
+}
+
+.proof-footer__checkbox:checked {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.proof-footer__checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.proof-footer__checkbox:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.proof-footer__label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.proof-footer__item--checked .proof-footer__label {
+  color: var(--color-text-secondary);
+  text-decoration: line-through;
+}
+
+/* Proof Input */
+.proof-footer__proof {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  flex: 1;
+  max-width: 400px;
+}
+
+.proof-footer__proof-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.proof-footer__proof-input {
+  flex: 1;
+}
+
+.proof-footer__proof-input .input {
+  font-size: var(--font-size-sm);
+  padding: var(--spacing-1) var(--spacing-2);
+}
+
+/* Progress Summary */
+.proof-footer__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.proof-footer__progress-bar {
+  width: 100px;
+  height: 4px;
+  background-color: var(--color-neutral-200);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.proof-footer__progress-fill {
+  height: 100%;
+  background-color: var(--color-accent);
+  transition: width 200ms ease-in-out;
+}
+
+.proof-footer__progress-text {
+  font-weight: var(--font-weight-medium);
+  min-width: 40px;
+  text-align: right;
+}
+
+/* Footer Actions */
+.proof-footer__actions {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+/* Compact Footer */
+.proof-footer--compact {
+  padding: var(--spacing-2) var(--spacing-4);
+}
+
+.proof-footer--compact .proof-footer__checklist-title {
+  display: none;
+}
+
+/* Responsive Footer */
+@media (max-width: 1024px) {
+  .proof-footer__content {
+    flex-direction: column;
+    gap: var(--spacing-3);
+    align-items: flex-start;
+  }
+  
+  .proof-footer__checklist {
+    flex-wrap: wrap;
+  }
+  
+  .proof-footer__proof {
+    width: 100%;
+    max-width: none;
+  }
+}

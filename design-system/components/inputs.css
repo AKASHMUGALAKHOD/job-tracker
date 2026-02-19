@@ -1,0 +1,147 @@
+/**
+ * KodNest Premium Build System - Inputs
+ * Clean borders, no heavy shadows, clear focus state
+ */
+
+/* Base Input */
+.input {
+  display: block;
+  width: 100%;
+  padding: var(--spacing-2);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-neutral-100);
+  border: 1px solid var(--color-border-default);
+  border-radius: 4px;
+  transition: border-color 150ms ease-in-out, box-shadow 150ms ease-in-out;
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input:hover:not(:disabled):not(:focus) {
+  border-color: var(--color-neutral-400);
+}
+
+.input:focus {
+  border-color: var(--color-border-focus);
+  outline: none;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.input:disabled {
+  background-color: var(--color-neutral-200);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* Input Sizes */
+.input--sm {
+  padding: var(--spacing-1) var(--spacing-2);
+  font-size: var(--font-size-sm);
+}
+
+.input--lg {
+  padding: var(--spacing-2) var(--spacing-3);
+  font-size: var(--font-size-lg);
+}
+
+/* Textarea */
+.textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Select */
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B6A67' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--spacing-2) center;
+  padding-right: var(--spacing-5);
+}
+
+/* Checkbox & Radio */
+.checkbox,
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  cursor: pointer;
+  font-size: var(--font-size-base);
+}
+
+.checkbox__input,
+.radio__input {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--color-border-default);
+  background-color: var(--color-neutral-100);
+  cursor: pointer;
+  transition: border-color 150ms ease-in-out, background-color 150ms ease-in-out;
+}
+
+.checkbox__input {
+  border-radius: 3px;
+}
+
+.radio__input {
+  border-radius: 50%;
+}
+
+.checkbox__input:checked,
+.radio__input:checked {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.checkbox__input:focus-visible,
+.radio__input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Form Group */
+.form-group {
+  margin-bottom: var(--spacing-3);
+}
+
+.form-group__label {
+  display: block;
+  margin-bottom: var(--spacing-1);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.form-group__hint {
+  margin-top: var(--spacing-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.form-group__error {
+  margin-top: var(--spacing-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+}
+
+/* Input States */
+.input--error {
+  border-color: var(--color-error);
+}
+
+.input--error:focus {
+  border-color: var(--color-error);
+}
+
+.input--success {
+  border-color: var(--color-success);
+}

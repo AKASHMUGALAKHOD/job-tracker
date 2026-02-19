@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Notification Tracker - Daily Digest</title>
+  <link rel="stylesheet" href="../design-system/kodnest-design-system.css">
+  <style>
+    /* Digest Email-Style Layout */
+    .digest-container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    .digest-email {
+      background-color: var(--color-neutral-100);
+      border: 1px solid var(--color-border-light);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .digest-email__header {
+      background-color: var(--color-accent);
+      color: white;
+      padding: var(--spacing-4);
+      text-align: center;
+    }
+    
+    .digest-email__title {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-normal);
+      margin: 0 0 var(--spacing-2) 0;
+      color: white;
+    }
+    
+    .digest-email__date {
+      font-size: var(--font-size-base);
+      opacity: 0.9;
+      margin: 0;
+    }
+    
+    .digest-email__body {
+      padding: var(--spacing-4);
+    }
+    
+    .digest-email__intro {
+      font-size: var(--font-size-base);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-4);
+      padding-bottom: var(--spacing-3);
+      border-bottom: 1px solid var(--color-border-light);
+    }
+    
+    .digest-email__intro strong {
+      color: var(--color-text-primary);
+    }
+    
+    /* Digest Job Items */
+    .digest-job {
+      display: flex;
+      gap: var(--spacing-3);
+      padding: var(--spacing-3);
+      border-bottom: 1px solid var(--color-border-light);
+      transition: background-color 150ms ease-in-out;
+    }
+    
+    .digest-job:last-child {
+      border-bottom: none;
+    }
+    
+    .digest-job:hover {
+      background-color: var(--color-neutral-200);
+    }
+    
+    .digest-job__number {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background-color: var(--color-accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+    }
+    
+    .digest-job__content {
+      flex: 1;
+    }
+    
+    .digest-job__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--spacing-2);
+      margin-bottom: var(--spacing-1);
+    }
+    
+    .digest-job__title {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-normal);
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+    
+    .digest-job__match-score {
+      flex-shrink: 0;
+      padding: var(--spacing-1) var(--spacing-2);
+      border-radius: 3px;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      color: white;
+    }
+    
+    .digest-job__match-score--high {
+      background-color: var(--color-success);
+    }
+    
+    .digest-job__match-score--medium {
+      background-color: var(--color-warning);
+    }
+    
+    .digest-job__match-score--low {
+      background-color: var(--color-neutral-400);
+    }
+    
+    .digest-job__match-score--subtle {
+      background-color: var(--color-neutral-300);
+      color: var(--color-text-secondary);
+    }
+    
+    .digest-job__company {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .digest-job__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-3);
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .digest-job__meta-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-1);
+    }
+    
+    .digest-job__actions {
+      margin-top: var(--spacing-2);
+    }
+    
+    .digest-email__footer {
+      background-color: var(--color-neutral-200);
+      padding: var(--spacing-3) var(--spacing-4);
+      text-align: center;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+    
+    /* Action Buttons */
+    .digest-actions {
+      display: flex;
+      gap: var(--spacing-2);
+      margin-top: var(--spacing-4);
+      justify-content: center;
+    }
+    
+    .digest-actions .btn {
+      min-width: 180px;
+    }
+    
+    /* Generate Button */
+    .generate-section {
+      text-align: center;
+      padding: var(--spacing-5);
+    }
+    
+    .generate-section__title {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-xl);
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .generate-section__text {
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-4);
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .generate-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-2);
+      padding: var(--spacing-3) var(--spacing-5);
+      font-size: var(--font-size-base);
+    }
+    
+    .generate-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+    
+    /* Simulation Note */
+    .simulation-note {
+      text-align: center;
+      margin-top: var(--spacing-3);
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      font-style: italic;
+    }
+    
+    /* Empty States */
+    .digest-empty {
+      text-align: center;
+      padding: var(--spacing-5);
+    }
+    
+    .digest-empty__icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto var(--spacing-3);
+      color: var(--color-neutral-400);
+    }
+    
+    .digest-empty__title {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-xl);
+      color: var(--color-text-primary);
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .digest-empty__message {
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-3);
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    /* Blocking Message */
+    .blocking-message {
+      background-color: var(--color-neutral-100);
+      border: 1px solid var(--color-border-light);
+      border-radius: 4px;
+      padding: var(--spacing-5);
+      text-align: center;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    
+    .blocking-message__icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto var(--spacing-3);
+      color: var(--color-accent);
+    }
+    
+    .blocking-message__title {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-2xl);
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .blocking-message__text {
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-4);
+    }
+    
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: var(--spacing-4);
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: var(--color-text-primary);
+      color: white;
+      padding: var(--spacing-3) var(--spacing-4);
+      border-radius: 4px;
+      font-size: var(--font-size-sm);
+      opacity: 0;
+      transition: all 300ms ease-in-out;
+      z-index: 1001;
+    }
+    
+    .toast--visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    
+    /* Recent Status Updates */
+    .status-update {
+      padding: var(--spacing-2);
+      border-bottom: 1px solid var(--color-border-light);
+      font-size: var(--font-size-sm);
+    }
+    
+    .status-update:last-child {
+      border-bottom: none;
+    }
+    
+    .status-update__title {
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-primary);
+      margin-bottom: var(--spacing-1);
+    }
+    
+    .status-update__company {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-xs);
+      margin-bottom: var(--spacing-1);
+    }
+    
+    .status-update__meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .status-update__badge {
+      padding: var(--spacing-1) var(--spacing-2);
+      border-radius: 3px;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+    }
+    
+    .status-update__badge--applied {
+      background-color: #3b82f6;
+      color: white;
+    }
+    
+    .status-update__badge--rejected {
+      background-color: var(--color-accent);
+      color: white;
+    }
+    
+    .status-update__badge--selected {
+      background-color: var(--color-success);
+      color: white;
+    }
+    
+    .status-update__date {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    
+    <!-- TOP BAR WITH NAVIGATION -->
+    <header class="top-bar">
+      <div class="top-bar__project">
+        <svg class="top-bar__project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+        </svg>
+        <span class="top-bar__project-name">Job Notification Tracker</span>
+      </div>
+      
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="main-nav__toggle" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="main-nav__toggle-icon"><span></span></span>
+        </button>
+        <ul class="main-nav__list">
+          <li class="main-nav__item">
+            <a href="../index.html" class="main-nav__link">Home</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="dashboard.html" class="main-nav__link">Dashboard</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="saved.html" class="main-nav__link">Saved</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="digest.html" class="main-nav__link main-nav__link--active" aria-current="page">Digest</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="settings.html" class="main-nav__link">Settings</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="proof.html" class="main-nav__link">Proof</a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="top-bar__status">
+        <span class="status-badge status-badge--in-progress">In Progress</span>
+      </div>
+    </header>
+    
+    <!-- CONTEXT HEADER -->
+    <section class="context-header">
+      <div class="context-header__content">
+        <h1 class="context-header__headline">Daily Digest</h1>
+        <p class="context-header__subtext">Your personalized 9AM job digest based on preferences.</p>
+      </div>
+    </section>
+    
+    <!-- MAIN CONTENT -->
+    <main class="page__main">
+      <div class="page__content">
+        
+        <!-- PRIMARY WORKSPACE -->
+        <section class="workspace">
+          <div class="workspace__content">
+            
+            <!-- Content Container -->
+            <div id="digest-content">
+              <!-- Dynamic content will be rendered here -->
+            </div>
+            
+          </div>
+        </section>
+        
+        <!-- SECONDARY PANEL -->
+        <aside class="secondary-panel">
+          <div class="secondary-panel__content">
+            <div class="secondary-panel__section">
+              <h3 class="secondary-panel__section-title">Digest Info</h3>
+              <div id="digest-info">
+                <p class="text-secondary">Generate a digest to see details.</p>
+              </div>
+            </div>
+            
+            <div class="secondary-panel__section">
+              <h3 class="secondary-panel__section-title">Recent Status Updates</h3>
+              <div id="recent-status-updates">
+                <p class="text-secondary" style="font-size: var(--font-size-sm);">No recent updates.</p>
+              </div>
+            </div>
+            
+            <div class="secondary-panel__section">
+              <h3 class="secondary-panel__section-title">How It Works</h3>
+              <p class="text-secondary" style="font-size: var(--font-size-sm);">
+                Each day at 9AM, we analyze all available jobs and select the top 10 matches based on your preferences. Jobs are ranked by match score and recency.
+              </p>
+            </div>
+          </div>
+        </aside>
+        
+      </div>
+    </main>
+    
+    <!-- PROOF FOOTER -->
+    <footer class="proof-footer">
+      <div class="proof-footer__content">
+        <div class="proof-footer__checklist">
+          <span class="proof-footer__checklist-title">Proof Checklist:</span>
+          <div class="proof-footer__items">
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox">
+              <span class="proof-footer__label">UI Built</span>
+            </label>
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox">
+              <span class="proof-footer__label">Logic Working</span>
+            </label>
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox">
+              <span class="proof-footer__label">Test Passed</span>
+            </label>
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox">
+              <span class="proof-footer__label">Deployed</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="proof-footer__proof">
+          <span class="proof-footer__proof-label">Proof:</span>
+          <div class="proof-footer__proof-input">
+            <input type="text" class="input" placeholder="Enter proof of completion">
+          </div>
+        </div>
+        
+        <div class="proof-footer__progress">
+          <div class="proof-footer__progress-bar">
+            <div class="proof-footer__progress-fill" style="width: 0%;"></div>
+          </div>
+          <span class="proof-footer__progress-text">0%</span>
+        </div>
+      </div>
+    </footer>
+    
+  </div>
+  
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+  
+  <script src="../data/jobs.js"></script>
+  <script>
+    // DOM Elements
+    const digestContent = document.getElementById('digest-content');
+    const digestInfo = document.getElementById('digest-info');
+    const toast = document.getElementById('toast');
+    
+    // State
+    let preferences = null;
+    let currentDigest = null;
+    
+    // ============================================
+    // UTILITY FUNCTIONS
+    // ============================================
+    
+    function getTodayDateString() {
+      const today = new Date();
+      return today.toISOString().split('T')[0];
+    }
+    
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      return date.toLocaleDateString('en-US', options);
+    }
+    
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('toast--visible');
+      setTimeout(() => {
+        toast.classList.remove('toast--visible');
+      }, 3000);
+    }
+    
+    // ============================================
+    // MATCH SCORE CALCULATION (same as dashboard)
+    // ============================================
+    
+    function calculateMatchScore(job) {
+      if (!preferences) return 0;
+      
+      let score = 0;
+      
+      const roleKeywords = preferences.roleKeywords ? preferences.roleKeywords.toLowerCase().split(',').map(k => k.trim()).filter(k => k) : [];
+      const userSkills = preferences.skills ? preferences.skills.toLowerCase().split(',').map(s => s.trim()).filter(s => s) : [];
+      const jobSkills = job.skills.map(s => s.toLowerCase());
+      const jobTitle = job.title.toLowerCase();
+      const jobDescription = job.description.toLowerCase();
+      
+      // +25 if any roleKeyword appears in job.title
+      if (roleKeywords.length > 0) {
+        const titleMatch = roleKeywords.some(keyword => jobTitle.includes(keyword));
+        if (titleMatch) score += 25;
+      }
+      
+      // +15 if any roleKeyword appears in job.description
+      if (roleKeywords.length > 0) {
+        const descMatch = roleKeywords.some(keyword => jobDescription.includes(keyword));
+        if (descMatch) score += 15;
+      }
+      
+      // +15 if job.location matches preferredLocations
+      if (preferences.preferredLocations && preferences.preferredLocations.length > 0) {
+        if (preferences.preferredLocations.includes(job.location)) score += 15;
+      }
+      
+      // +10 if job.mode matches preferredMode
+      if (preferences.preferredMode && preferences.preferredMode.length > 0) {
+        if (preferences.preferredMode.includes(job.mode)) score += 10;
+      }
+      
+      // +10 if job.experience matches experienceLevel
+      if (preferences.experienceLevel && preferences.experienceLevel === job.experience) {
+        score += 10;
+      }
+      
+      // +15 if overlap between job.skills and user.skills
+      if (userSkills.length > 0) {
+        const skillOverlap = userSkills.some(skill => jobSkills.some(js => js.includes(skill) || skill.includes(js)));
+        if (skillOverlap) score += 15;
+      }
+      
+      // +5 if postedDaysAgo <= 2
+      if (job.postedDaysAgo <= 2) score += 5;
+      
+      // +5 if source is LinkedIn
+      if (job.source === 'LinkedIn') score += 5;
+      
+      // Cap at 100
+      return Math.min(score, 100);
+    }
+    
+    function getMatchScoreClass(score) {
+      if (score >= 80) return 'digest-job__match-score--high';
+      if (score >= 60) return 'digest-job__match-score--medium';
+      if (score >= 40) return 'digest-job__match-score--low';
+      return 'digest-job__match-score--subtle';
+    }
+    
+    // ============================================
+    // DIGEST GENERATION
+    // ============================================
+    
+    function getDigestStorageKey() {
+      const today = getTodayDateString();
+      return `jobTrackerDigest_${today}`;
+    }
+    
+    function loadExistingDigest() {
+      const key = getDigestStorageKey();
+      const stored = localStorage.getItem(key);
+      if (stored) {
+        return JSON.parse(stored);
+      }
+      return null;
+    }
+    
+    function saveDigest(digest) {
+      const key = getDigestStorageKey();
+      localStorage.setItem(key, JSON.stringify(digest));
+    }
+    
+    function generateDigest() {
+      // Calculate scores for all jobs
+      const jobsWithScores = jobsData.map(job => ({
+        ...job,
+        matchScore: calculateMatchScore(job)
+      }));
+      
+      // Sort by: 1) matchScore descending, 2) postedDaysAgo ascending
+      jobsWithScores.sort((a, b) => {
+        if (b.matchScore !== a.matchScore) {
+          return b.matchScore - a.matchScore;
+        }
+        return a.postedDaysAgo - b.postedDaysAgo;
+      });
+      
+      // Select top 10
+      const topJobs = jobsWithScores.slice(0, 10);
+      
+      const digest = {
+        date: getTodayDateString(),
+        generatedAt: new Date().toISOString(),
+        jobs: topJobs,
+        totalAvailable: jobsData.length
+      };
+      
+      saveDigest(digest);
+      return digest;
+    }
+    
+    function getOrCreateDigest() {
+      const existing = loadExistingDigest();
+      if (existing) {
+        return existing;
+      }
+      return generateDigest();
+    }
+    
+    // ============================================
+    // RENDER FUNCTIONS
+    // ============================================
+    
+    function renderBlockingMessage() {
+      digestContent.innerHTML = `
+        <div class="blocking-message">
+          <svg class="blocking-message__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <h2 class="blocking-message__title">Set Preferences First</h2>
+          <p class="blocking-message__text">
+            Set your preferences to generate a personalized digest. We'll analyze jobs based on your role keywords, preferred locations, skills, and experience level.
+          </p>
+          <a href="settings.html" class="btn btn--primary">Go to Settings</a>
+        </div>
+      `;
+      
+      digestInfo.innerHTML = `
+        <p class="text-secondary" style="font-size: var(--font-size-sm);">
+          <strong>Status:</strong> Preferences required<br>
+          <strong>Action:</strong> Configure your job preferences in Settings
+        </p>
+      `;
+    }
+    
+    function renderNoMatchesMessage() {
+      digestContent.innerHTML = `
+        <div class="digest-empty">
+          <svg class="digest-empty__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <h2 class="digest-empty__title">No Matching Roles Today</h2>
+          <p class="digest-empty__message">
+            We couldn't find any jobs matching your current preferences. Try adjusting your criteria or check again tomorrow for new listings.
+          </p>
+          <div style="display: flex; gap: var(--spacing-2); justify-content: center;">
+            <a href="settings.html" class="btn btn--secondary">Adjust Preferences</a>
+            <a href="dashboard.html" class="btn btn--primary">Browse All Jobs</a>
+          </div>
+        </div>
+      `;
+      
+      digestInfo.innerHTML = `
+        <p class="text-secondary" style="font-size: var(--font-size-sm);">
+          <strong>Status:</strong> No matches<br>
+          <strong>Jobs analyzed:</strong> ${jobsData.length}<br>
+          <strong>Tip:</strong> Broaden your preferences to see more results
+        </p>
+      `;
+    }
+    
+    function renderGenerateButton() {
+      digestContent.innerHTML = `
+        <div class="generate-section">
+          <h2 class="generate-section__title">Ready to Generate</h2>
+          <p class="generate-section__text">
+            Your preferences are set. Generate today's 9AM digest to see your top 10 personalized job matches.
+          </p>
+          <button class="btn btn--primary generate-btn" onclick="handleGenerateDigest()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              <polyline points="17 6 23 6 23 12"></polyline>
+            </svg>
+            Generate Today's 9AM Digest (Simulated)
+          </button>
+          <p class="simulation-note">Demo Mode: Daily 9AM trigger simulated manually.</p>
+        </div>
+      `;
+      
+      digestInfo.innerHTML = `
+        <p class="text-secondary" style="font-size: var(--font-size-sm);">
+          <strong>Status:</strong> Ready to generate<br>
+          <strong>Jobs available:</strong> ${jobsData.length}<br>
+          <strong>Digest size:</strong> Top 10 matches
+        </p>
+      `;
+    }
+    
+    function renderDigest(digest, isExisting = false) {
+      const dateFormatted = formatDate(digest.date);
+      
+      const jobsHtml = digest.jobs.map((job, index) => `
+        <div class="digest-job">
+          <div class="digest-job__number">${index + 1}</div>
+          <div class="digest-job__content">
+            <div class="digest-job__header">
+              <h3 class="digest-job__title">${job.title}</h3>
+              <span class="digest-job__match-score ${getMatchScoreClass(job.matchScore)}">${job.matchScore}% Match</span>
+            </div>
+            <p class="digest-job__company">${job.company}</p>
+            <div class="digest-job__meta">
+              <span class="digest-job__meta-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                ${job.location}
+              </span>
+              <span class="digest-job__meta-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                ${job.experience}
+              </span>
+              <span class="digest-job__meta-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                ${job.mode}
+              </span>
+            </div>
+            <div class="digest-job__actions">
+              <a href="${job.applyUrl}" class="btn btn--primary btn--sm" target="_blank">Apply Now</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      
+      digestContent.innerHTML = `
+        <div class="digest-container">
+          <div class="digest-email">
+            <div class="digest-email__header">
+              <h2 class="digest-email__title">Top 10 Jobs For You</h2>
+              <p class="digest-email__date">9AM Digest — ${dateFormatted}</p>
+            </div>
+            <div class="digest-email__body">
+              <p class="digest-email__intro">
+                Good morning! Here are your top job matches for today, ranked by compatibility with your preferences. <strong>${digest.jobs.length} opportunities</strong> selected from ${digest.totalAvailable} available jobs.
+              </p>
+              ${jobsHtml}
+            </div>
+            <div class="digest-email__footer">
+              This digest was generated based on your preferences.
+              ${isExisting ? '<br><em>Loaded from today\'s saved digest.</em>' : ''}
+            </div>
+          </div>
+          
+          <div class="digest-actions">
+            <button class="btn btn--secondary" onclick="copyDigestToClipboard()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px; vertical-align: middle;">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy Digest to Clipboard
+            </button>
+            <button class="btn btn--primary" onclick="createEmailDraft()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px; vertical-align: middle;">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              Create Email Draft
+            </button>
+          </div>
+          
+          <p class="simulation-note">Demo Mode: Daily 9AM trigger simulated manually.</p>
+        </div>
+      `;
+      
+      const avgScore = Math.round(digest.jobs.reduce((sum, job) => sum + job.matchScore, 0) / digest.jobs.length);
+      
+      digestInfo.innerHTML = `
+        <p class="text-secondary" style="font-size: var(--font-size-sm);">
+          <strong>Date:</strong> ${digest.date}<br>
+          <strong>Jobs in digest:</strong> ${digest.jobs.length}<br>
+          <strong>Avg match score:</strong> ${avgScore}%<br>
+          <strong>Status:</strong> ${isExisting ? 'Loaded from storage' : 'Freshly generated'}
+        </p>
+      `;
+    }
+    
+    // ============================================
+    // ACTION HANDLERS
+    // ============================================
+    
+    function handleGenerateDigest() {
+      currentDigest = generateDigest();
+      renderDigest(currentDigest, false);
+      showToast('Digest generated successfully!');
+    }
+    
+    function copyDigestToClipboard() {
+      if (!currentDigest) return;
+      
+      const dateFormatted = formatDate(currentDigest.date);
+      let text = `Top 10 Jobs For You — 9AM Digest\n${dateFormatted}\n\n`;
+      
+      currentDigest.jobs.forEach((job, index) => {
+        text += `${index + 1}. ${job.title}\n`;
+        text += `   Company: ${job.company}\n`;
+        text += `   Location: ${job.location}\n`;
+        text += `   Experience: ${job.experience}\n`;
+        text += `   Match Score: ${job.matchScore}%\n`;
+        text += `   Apply: ${job.applyUrl}\n\n`;
+      });
+      
+      text += `---\nGenerated by Job Notification Tracker`;
+      
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Digest copied to clipboard!');
+      }).catch(() => {
+        showToast('Failed to copy. Please try again.');
+      });
+    }
+    
+    function createEmailDraft() {
+      if (!currentDigest) return;
+      
+      const dateFormatted = formatDate(currentDigest.date);
+      let body = `Here are my top job matches for today (${dateFormatted}):\n\n`;
+      
+      currentDigest.jobs.forEach((job, index) => {
+        body += `${index + 1}. ${job.title} at ${job.company}\n`;
+        body += `   Location: ${job.location} | Experience: ${job.experience}\n`;
+        body += `   Match Score: ${job.matchScore}%\n`;
+        body += `   Apply here: ${job.applyUrl}\n\n`;
+      });
+      
+      body += `---\nGenerated by Job Notification Tracker`;
+      
+      const subject = encodeURIComponent('My 9AM Job Digest');
+      const encodedBody = encodeURIComponent(body);
+      
+      window.location.href = `mailto:?subject=${subject}&body=${encodedBody}`;
+    }
+    
+    // ============================================
+    // INITIALIZATION
+    // ============================================
+    
+    function init() {
+      // Load preferences
+      const savedPreferences = localStorage.getItem('jobTrackerPreferences');
+      if (savedPreferences) {
+        preferences = JSON.parse(savedPreferences);
+      }
+      
+      // Check if preferences exist
+      if (!preferences) {
+        renderBlockingMessage();
+        return;
+      }
+      
+      // Check for existing digest
+      const existingDigest = loadExistingDigest();
+      if (existingDigest) {
+        currentDigest = existingDigest;
+        renderDigest(currentDigest, true);
+        return;
+      }
+      
+      // Check if any jobs match
+      const jobsWithScores = jobsData.map(job => ({
+        ...job,
+        matchScore: calculateMatchScore(job)
+      }));
+      
+      const hasMatches = jobsWithScores.some(job => job.matchScore > 0);
+      if (!hasMatches) {
+        renderNoMatchesMessage();
+        return;
+      }
+      
+      // Show generate button
+      renderGenerateButton();
+    }
+    
+    // Mobile navigation toggle
+    const navToggle = document.querySelector('.main-nav__toggle');
+    const navList = document.querySelector('.main-nav__list');
+    
+    navToggle.addEventListener('click', () => {
+      const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', !isExpanded);
+      navList.classList.toggle('main-nav__list--open');
+    });
+    
+    document.querySelectorAll('.main-nav__link').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.setAttribute('aria-expanded', 'false');
+        navList.classList.remove('main-nav__list--open');
+      });
+    });
+    
+    // Proof footer checkboxes
+    document.querySelectorAll('.proof-footer__checkbox').forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        const item = this.closest('.proof-footer__item');
+        if (this.checked) {
+          item.classList.add('proof-footer__item--checked');
+        } else {
+          item.classList.remove('proof-footer__item--checked');
+        }
+        
+        const total = document.querySelectorAll('.proof-footer__checkbox').length;
+        const checked = document.querySelectorAll('.proof-footer__checkbox:checked').length;
+        const percentage = Math.round((checked / total) * 100);
+        
+        document.querySelector('.proof-footer__progress-fill').style.width = percentage + '%';
+        document.querySelector('.proof-footer__progress-text').textContent = percentage + '%';
+      });
+    });
+    
+    // Render Recent Status Updates
+    function renderRecentStatusUpdates() {
+      const recentUpdatesContainer = document.getElementById('recent-status-updates');
+      const changes = JSON.parse(localStorage.getItem('jobTrackerStatusChanges')) || [];
+      
+      if (changes.length === 0) {
+        recentUpdatesContainer.innerHTML = '<p class="text-secondary" style="font-size: var(--font-size-sm);">No recent updates.</p>';
+        return;
+      }
+      
+      // Get last 5 changes, most recent first
+      const recentChanges = changes.slice(-5).reverse();
+      
+      const updatesHtml = recentChanges.map(change => {
+        const date = new Date(change.date);
+        const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        const timeStr = date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        
+        const badgeClass = {
+          'Applied': 'status-update__badge--applied',
+          'Rejected': 'status-update__badge--rejected',
+          'Selected': 'status-update__badge--selected'
+        }[change.status] || '';
+        
+        return `
+          <div class="status-update">
+            <div class="status-update__title">${change.title}</div>
+            <div class="status-update__company">${change.company}</div>
+            <div class="status-update__meta">
+              <span class="status-update__badge ${badgeClass}">${change.status}</span>
+              <span class="status-update__date">${dateStr} at ${timeStr}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      
+      recentUpdatesContainer.innerHTML = updatesHtml;
+    }
+    
+    // Initialize
+    init();
+    renderRecentStatusUpdates();
+  </script>
+  
+</body>
+</html>

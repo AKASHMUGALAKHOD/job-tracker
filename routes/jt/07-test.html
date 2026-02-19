@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Notification Tracker - Test Checklist</title>
+  <link rel="stylesheet" href="../../design-system/kodnest-design-system.css">
+  <style>
+    /* Test Checklist Styles */
+    .test-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .test-summary {
+      background-color: var(--color-neutral-100);
+      border: 1px solid var(--color-border-light);
+      border-radius: 4px;
+      padding: var(--spacing-4);
+      margin-bottom: var(--spacing-4);
+      text-align: center;
+    }
+    
+    .test-summary__title {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-xl);
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .test-summary__count {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-accent);
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .test-summary__count--complete {
+      color: var(--color-success);
+    }
+    
+    .test-summary__warning {
+      background-color: rgba(139, 0, 0, 0.05);
+      border: 1px solid rgba(139, 0, 0, 0.2);
+      border-radius: 4px;
+      padding: var(--spacing-3);
+      margin-top: var(--spacing-3);
+      font-size: var(--font-size-sm);
+      color: var(--color-accent);
+    }
+    
+    .test-summary__success {
+      background-color: rgba(74, 124, 89, 0.1);
+      border: 1px solid var(--color-success);
+      border-radius: 4px;
+      padding: var(--spacing-3);
+      margin-top: var(--spacing-3);
+      font-size: var(--font-size-sm);
+      color: var(--color-success);
+    }
+    
+    .test-checklist {
+      background-color: var(--color-neutral-100);
+      border: 1px solid var(--color-border-light);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .test-checklist__header {
+      background-color: var(--color-neutral-200);
+      padding: var(--spacing-3) var(--spacing-4);
+      border-bottom: 1px solid var(--color-border-light);
+    }
+    
+    .test-checklist__title {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-lg);
+      margin: 0;
+    }
+    
+    .test-checklist__items {
+      padding: var(--spacing-2);
+    }
+    
+    .test-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-3);
+      padding: var(--spacing-3);
+      border-bottom: 1px solid var(--color-border-light);
+      transition: background-color 150ms ease-in-out;
+    }
+    
+    .test-item:last-child {
+      border-bottom: none;
+    }
+    
+    .test-item:hover {
+      background-color: var(--color-neutral-200);
+    }
+    
+    .test-item__checkbox {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+    
+    .test-item__content {
+      flex: 1;
+    }
+    
+    .test-item__label {
+      font-size: var(--font-size-base);
+      color: var(--color-text-primary);
+      cursor: pointer;
+      display: block;
+    }
+    
+    .test-item__tooltip {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin-top: var(--spacing-1);
+      padding: var(--spacing-2);
+      background-color: var(--color-neutral-200);
+      border-radius: 3px;
+      display: none;
+    }
+    
+    .test-item__tooltip--visible {
+      display: block;
+    }
+    
+    .test-item__tooltip-toggle {
+      font-size: var(--font-size-xs);
+      color: var(--color-accent);
+      cursor: pointer;
+      margin-top: var(--spacing-1);
+      display: inline-block;
+    }
+    
+    .test-item__tooltip-toggle:hover {
+      text-decoration: underline;
+    }
+    
+    .test-item--checked .test-item__label {
+      text-decoration: line-through;
+      color: var(--color-text-muted);
+    }
+    
+    /* Actions */
+    .test-actions {
+      display: flex;
+      gap: var(--spacing-2);
+      margin-top: var(--spacing-4);
+      justify-content: center;
+    }
+    
+    /* Ship Status */
+    .ship-status {
+      background-color: var(--color-neutral-100);
+      border: 1px solid var(--color-border-light);
+      border-radius: 4px;
+      padding: var(--spacing-4);
+      margin-top: var(--spacing-4);
+      text-align: center;
+    }
+    
+    .ship-status__title {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-lg);
+      margin-bottom: var(--spacing-2);
+    }
+    
+    .ship-status__locked {
+      color: var(--color-accent);
+    }
+    
+    .ship-status__unlocked {
+      color: var(--color-success);
+    }
+    
+    .ship-status__message {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-3);
+    }
+    
+    .ship-status__btn {
+      display: inline-block;
+    }
+    
+    .ship-status__btn--disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    
+    <!-- TOP BAR WITH NAVIGATION -->
+    <header class="top-bar">
+      <div class="top-bar__project">
+        <svg class="top-bar__project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+        </svg>
+        <span class="top-bar__project-name">Job Notification Tracker</span>
+      </div>
+      
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="main-nav__toggle" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="main-nav__toggle-icon"><span></span></span>
+        </button>
+        <ul class="main-nav__list">
+          <li class="main-nav__item">
+            <a href="../../index.html" class="main-nav__link">Home</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="../dashboard.html" class="main-nav__link">Dashboard</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="../saved.html" class="main-nav__link">Saved</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="../digest.html" class="main-nav__link">Digest</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="../settings.html" class="main-nav__link">Settings</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="07-test.html" class="main-nav__link main-nav__link--active" aria-current="page">Test</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="08-ship.html" class="main-nav__link" id="ship-nav-link">Ship</a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="top-bar__status">
+        <span class="status-badge status-badge--in-progress">Testing</span>
+      </div>
+    </header>
+    
+    <!-- CONTEXT HEADER -->
+    <section class="context-header">
+      <div class="context-header__content">
+        <h1 class="context-header__headline">Test Checklist</h1>
+        <p class="context-header__subtext">Verify all features before shipping.</p>
+      </div>
+    </section>
+    
+    <!-- MAIN CONTENT -->
+    <main class="page__main">
+      <div class="page__content">
+        
+        <!-- PRIMARY WORKSPACE -->
+        <section class="workspace">
+          <div class="workspace__content">
+            
+            <div class="test-container">
+              
+              <!-- Test Summary -->
+              <div class="test-summary">
+                <h2 class="test-summary__title">Test Results</h2>
+                <div class="test-summary__count" id="test-count">0 / 10</div>
+                <p class="text-secondary">Complete all tests to unlock shipping.</p>
+                <div class="test-summary__warning" id="test-warning">
+                  Resolve all issues before shipping.
+                </div>
+                <div class="test-summary__success" id="test-success" style="display: none;">
+                  All tests passed! Ready to ship.
+                </div>
+              </div>
+              
+              <!-- Test Checklist -->
+              <div class="test-checklist">
+                <div class="test-checklist__header">
+                  <h3 class="test-checklist__title">Pre-Ship Checklist</h3>
+                </div>
+                <div class="test-checklist__items" id="test-items">
+                  
+                  <div class="test-item" data-test-id="1">
+                    <input type="checkbox" class="test-item__checkbox" id="test-1">
+                    <div class="test-item__content">
+                      <label class="test-item__label" for="test-1">Preferences persist after refresh</label>
+                      <span class="test-item__tooltip-toggle" onclick="toggleTooltip(1)">How to test</span>
+                      <div class="test-item__tooltip" id="tooltip-1">
+                        1. Go to Settings and set preferences<br>
+                        2. Refresh the page<br>
+                        3. Verify preferences are still filled
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="test-item" data-test-id="2">
+                    <input type="checkbox" class="test-item__checkbox" id="test-2">
+                    <div class="test-item__content">
+                      <label class="test-item__label" for="test-2">Match score calculates correctly</label>
+                      <span class="test-item__tooltip-toggle" onclick="toggleTooltip(2)">How to test</span>
+                      <div class="test-item__tooltip" id="tooltip-2">
+                        1. Set preferences in Settings<br>
+                        2. Go to Dashboard<br>
+                        3. Verify match scores appear on job cards<br>
+                        4. Check scores change based on preferences
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="test-item" data-test-id="3">
+                    <input type="checkbox" class="test-item__checkbox" id="test-3">
+                    <div class="test-item__content">
+                      <label class="test-item__label" for="test-3">"Show only matches" toggle works</label>
+                      <span class="test-item__tooltip-toggle" onclick="toggleTooltip(3)">How to test</span>
+                      <div class="test-item__tooltip" id="tooltip-3">
+                        1. Go to Dashboard with preferences set<br>
+                        2. Enable "Show only jobs above my threshold"<br>
+                        3. Verify only jobs above threshold display
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="test-item" data-test-id="4">
+                    <input type="checkbox" class="test-item__checkbox" id="test-4">
+                    <div class="test-item__content">
+                      <label class="test-item__label" for="test-4">Save job persists after refresh</label>
+                      <span class="test-item__tooltip-toggle" onclick="toggleTooltip(4)">How to test</span>
+                      <div class="test-item__tooltip" id="tooltip-4">
+                        1. Go to Dashboard and save a job<br>
+                        2. Refresh the page<br>
+                        3. Verify saved jobs count persists<br>
+                        4. Check Saved page shows the job
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="test-item" data-test-id="5">
+                    <input type="checkbox" class="test-item__checkbox" id="test-5">
+                    <div class="test-item__content">
+                      <label class="test-item__label" for="test-5">Apply opens in new tab</label>
+                      <span class="test-item__tooltip-toggle" onclick="toggleTooltip(5)">How to test</span>
+                      <div class="test-item__tooltip" id="tooltip-5">
+                        1. Go to Dashboard<br>
+                        2. Click "Apply" on any job card<br>
+                        3. Verify job URL opens in new tab
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="test-item" data-test-id="6">
+                    <input type="checkbox" class="test-item__checkbox" id="test-6">
+                    <div class="test-item__content">
+                      <label class="test-item__label" for="test-6">Status update persists after refresh</label>
+                      <span class="test-item__tooltip-toggle" onclick="toggleTooltip(6)">How to test</span>
+                      <div class="test-item__tooltip" id="tooltip-6">
+                        1. Go to Dashboard and change job status<br>
+                        2. Verify toast notification appears<br>
+                        3. Refresh the page<br>
+                        4. Verify status badge remains
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="test-item" data-test-id="7">
+                    <input type="checkbox" class="test-item__checkbox" id="test-7">
+                    <div class="test-item__content">
+                      <label class="test-item__label" for="test-7">Status filter works correctly</label>
+                      <span class="test-item__tooltip-toggle" onclick="toggleTooltip(7)">How to test</span>
+                      <div class="test-item__tooltip" id="tooltip-7">
+                        1. Go to Dashboard and set some job statuses<br>
+                        2. Use Status filter dropdown<br>
+                        3. Verify only matching status jobs display
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="test-item" data-test-id="8">
+                    <input type="checkbox" class="test-item__checkbox" id="test-8">
+                    <div class="test-item__content">
+                      <label class="test-item__label" for="test-8">Digest generates top 10 by score</label>
+                      <span class="test-item__tooltip-toggle" onclick="toggleTooltip(8)">How to test</span>
+                      <div class="test-item__tooltip" id="tooltip-8">
+                        1. Go to Digest page<br>
+                        2. Generate digest with preferences set<br>
+                        3. Verify exactly 10 jobs appear<br>
+                        4. Check jobs are sorted by match score
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="test-item" data-test-id="9">
+                    <input type="checkbox" class="test-item__checkbox" id="test-9">
+                    <div class="test-item__content">
+                      <label class="test-item__label" for="test-9">Digest persists for the day</label>
+                      <span class="test-item__tooltip-toggle" onclick="toggleTooltip(9)">How to test</span>
+                      <div class="test-item__tooltip" id="tooltip-9">
+                        1. Go to Digest and generate digest<br>
+                        2. Refresh the page<br>
+                        3. Verify same digest loads automatically<br>
+                        4. Check "Loaded from today's saved digest" message
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="test-item" data-test-id="10">
+                    <input type="checkbox" class="test-item__checkbox" id="test-10">
+                    <div class="test-item__content">
+                      <label class="test-item__label" for="test-10">No console errors on main pages</label>
+                      <span class="test-item__tooltip-toggle" onclick="toggleTooltip(10)">How to test</span>
+                      <div class="test-item__tooltip" id="tooltip-10">
+                        1. Open browser DevTools (F12)<br>
+                        2. Go to Console tab<br>
+                        3. Visit Dashboard, Saved, Digest, Settings<br>
+                        4. Verify no red error messages appear
+                      </div>
+                    </div>
+                  </div>
+                  
+                </div>
+              </div>
+              
+              <!-- Actions -->
+              <div class="test-actions">
+                <button class="btn btn--secondary" onclick="resetTestStatus()">Reset Test Status</button>
+              </div>
+              
+              <!-- Ship Status -->
+              <div class="ship-status">
+                <h3 class="ship-status__title" id="ship-status-title">Ship Status: Locked</h3>
+                <p class="ship-status__message" id="ship-status-message">
+                  Complete all 10 checklist items to unlock shipping.
+                </p>
+                <a href="08-ship.html" class="btn btn--primary ship-status__btn ship-status__btn--disabled" id="ship-btn">
+                  Go to Ship Page
+                </a>
+              </div>
+              
+            </div>
+            
+          </div>
+        </section>
+        
+        <!-- SECONDARY PANEL -->
+        <aside class="secondary-panel">
+          <div class="secondary-panel__content">
+            <div class="secondary-panel__section">
+              <h3 class="secondary-panel__section-title">Testing Guide</h3>
+              <p class="text-secondary" style="font-size: var(--font-size-sm);">
+                Click "How to test" on any item to see detailed verification steps. Check off items as you complete testing.
+              </p>
+            </div>
+            
+            <div class="secondary-panel__section">
+              <h3 class="secondary-panel__section-title">Quick Links</h3>
+              <a href="../dashboard.html" class="btn btn--secondary btn--block" style="margin-bottom: var(--spacing-2);">Dashboard</a>
+              <a href="../saved.html" class="btn btn--secondary btn--block" style="margin-bottom: var(--spacing-2);">Saved</a>
+              <a href="../digest.html" class="btn btn--secondary btn--block" style="margin-bottom: var(--spacing-2);">Digest</a>
+              <a href="../settings.html" class="btn btn--secondary btn--block">Settings</a>
+            </div>
+          </div>
+        </aside>
+        
+      </div>
+    </main>
+    
+    <!-- PROOF FOOTER -->
+    <footer class="proof-footer">
+      <div class="proof-footer__content">
+        <div class="proof-footer__checklist">
+          <span class="proof-footer__checklist-title">Proof Checklist:</span>
+          <div class="proof-footer__items">
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox">
+              <span class="proof-footer__label">UI Built</span>
+            </label>
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox">
+              <span class="proof-footer__label">Logic Working</span>
+            </label>
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox">
+              <span class="proof-footer__label">Test Passed</span>
+            </label>
+            <label class="proof-footer__item">
+              <input type="checkbox" class="proof-footer__checkbox">
+              <span class="proof-footer__label">Deployed</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="proof-footer__proof">
+          <span class="proof-footer__proof-label">Proof:</span>
+          <div class="proof-footer__proof-input">
+            <input type="text" class="input" placeholder="Enter proof of completion">
+          </div>
+        </div>
+        
+        <div class="proof-footer__progress">
+          <div class="proof-footer__progress-bar">
+            <div class="proof-footer__progress-fill" style="width: 0%;"></div>
+          </div>
+          <span class="proof-footer__progress-text">0%</span>
+        </div>
+      </div>
+    </footer>
+    
+  </div>
+  
+  <script>
+    // Test checklist data
+    const TEST_ITEMS_KEY = 'jobTrackerTestChecklist';
+    const TOTAL_TESTS = 10;
+    
+    // Load test status from localStorage
+    function loadTestStatus() {
+      const saved = localStorage.getItem(TEST_ITEMS_KEY);
+      if (saved) {
+        const checked = JSON.parse(saved);
+        checked.forEach(id => {
+          const checkbox = document.getElementById(`test-${id}`);
+          if (checkbox) {
+            checkbox.checked = true;
+          }
+        });
+      }
+      updateTestSummary();
+    }
+    
+    // Save test status to localStorage
+    function saveTestStatus() {
+      const checked = [];
+      document.querySelectorAll('.test-item__checkbox:checked').forEach(cb => {
+        const id = cb.id.replace('test-', '');
+        checked.push(id);
+      });
+      localStorage.setItem(TEST_ITEMS_KEY, JSON.stringify(checked));
+      updateTestSummary();
+    }
+    
+    // Update test summary display
+    function updateTestSummary() {
+      const checkedCount = document.querySelectorAll('.test-item__checkbox:checked').length;
+      const testCountEl = document.getElementById('test-count');
+      const testWarning = document.getElementById('test-warning');
+      const testSuccess = document.getElementById('test-success');
+      const shipStatusTitle = document.getElementById('ship-status-title');
+      const shipStatusMessage = document.getElementById('ship-status-message');
+      const shipBtn = document.getElementById('ship-btn');
+      const shipNavLink = document.getElementById('ship-nav-link');
+      
+      testCountEl.textContent = `${checkedCount} / ${TOTAL_TESTS}`;
+      
+      // Update visual state of test items
+      document.querySelectorAll('.test-item').forEach(item => {
+        const checkbox = item.querySelector('.test-item__checkbox');
+        if (checkbox.checked) {
+          item.classList.add('test-item--checked');
+        } else {
+          item.classList.remove('test-item--checked');
+        }
+      });
+      
+      if (checkedCount === TOTAL_TESTS) {
+        // All tests passed
+        testCountEl.classList.add('test-summary__count--complete');
+        testWarning.style.display = 'none';
+        testSuccess.style.display = 'block';
+        
+        shipStatusTitle.textContent = 'Ship Status: Unlocked';
+        shipStatusTitle.classList.remove('ship-status__locked');
+        shipStatusTitle.classList.add('ship-status__unlocked');
+        shipStatusMessage.textContent = 'All tests passed! You may now proceed to ship.';
+        shipBtn.classList.remove('ship-status__btn--disabled');
+        
+        // Unlock navigation
+        if (shipNavLink) {
+          shipNavLink.style.opacity = '1';
+          shipNavLink.style.pointerEvents = 'auto';
+        }
+        
+        // Store unlock status
+        localStorage.setItem('jobTrackerShipUnlocked', 'true');
+      } else {
+        // Tests incomplete
+        testCountEl.classList.remove('test-summary__count--complete');
+        testWarning.style.display = 'block';
+        testSuccess.style.display = 'none';
+        
+        shipStatusTitle.textContent = 'Ship Status: Locked';
+        shipStatusTitle.classList.add('ship-status__locked');
+        shipStatusTitle.classList.remove('ship-status__unlocked');
+        shipStatusMessage.textContent = `Complete all ${TOTAL_TESTS} checklist items to unlock shipping. (${checkedCount}/${TOTAL_TESTS} done)`;
+        shipBtn.classList.add('ship-status__btn--disabled');
+        
+        // Lock navigation
+        if (shipNavLink) {
+          shipNavLink.style.opacity = '0.5';
+          shipNavLink.style.pointerEvents = 'none';
+        }
+        
+        // Remove unlock status
+        localStorage.removeItem('jobTrackerShipUnlocked');
+      }
+    }
+    
+    // Toggle tooltip visibility
+    function toggleTooltip(id) {
+      const tooltip = document.getElementById(`tooltip-${id}`);
+      if (tooltip) {
+        tooltip.classList.toggle('test-item__tooltip--visible');
+      }
+    }
+    
+    // Reset test status
+    function resetTestStatus() {
+      if (confirm('Reset all test checklist items?')) {
+        document.querySelectorAll('.test-item__checkbox').forEach(cb => {
+          cb.checked = false;
+        });
+        localStorage.removeItem(TEST_ITEMS_KEY);
+        localStorage.removeItem('jobTrackerShipUnlocked');
+        updateTestSummary();
+      }
+    }
+    
+    // Event listeners for checkboxes
+    document.querySelectorAll('.test-item__checkbox').forEach(checkbox => {
+      checkbox.addEventListener('change', saveTestStatus);
+    });
+    
+    // Mobile navigation toggle
+    const navToggle = document.querySelector('.main-nav__toggle');
+    const navList = document.querySelector('.main-nav__list');
+    
+    navToggle.addEventListener('click', () => {
+      const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', !isExpanded);
+      navList.classList.toggle('main-nav__list--open');
+    });
+    
+    document.querySelectorAll('.main-nav__link').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.setAttribute('aria-expanded', 'false');
+        navList.classList.remove('main-nav__list--open');
+      });
+    });
+    
+    // Proof footer checkboxes
+    document.querySelectorAll('.proof-footer__checkbox').forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        const item = this.closest('.proof-footer__item');
+        if (this.checked) {
+          item.classList.add('proof-footer__item--checked');
+        } else {
+          item.classList.remove('proof-footer__item--checked');
+        }
+        
+        const total = document.querySelectorAll('.proof-footer__checkbox').length;
+        const checked = document.querySelectorAll('.proof-footer__checkbox:checked').length;
+        const percentage = Math.round((checked / total) * 100);
+        
+        document.querySelector('.proof-footer__progress-fill').style.width = percentage + '%';
+        document.querySelector('.proof-footer__progress-text').textContent = percentage + '%';
+      });
+    });
+    
+    // Initialize
+    loadTestStatus();
+  </script>
+  
+</body>
+</html>
